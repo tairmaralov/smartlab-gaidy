@@ -1,0 +1,809 @@
+<!--
+  Страница лид-магнита SmartLab «Общий анализ крови: расшифровка и реальные нормы» (27.11.2026).
+  Собрана по шаблону скилла .claude/skills/lidmagnit-stranica-smartlab (версия C «Мягкий премиум»).
+  Своя палитра: «розовый туман» / «пыльная роза» / «гранат». Текст — gotovoe/2026-11-27-lidmagnit-oak-realnye-normy.md
+  (адаптация чужого гайда, ждёт проверки врачом). Файл без doctype/head/body: каркас добавляет публикация артефакта.
+-->
+<title>Общий анализ крови: расшифровка и реальные нормы</title>
+<meta name="description" content="Что на самом деле значит «норма» на бланке и что можно заподозрить по эритроцитам, тромбоцитам и лейкоцитам.">
+<!-- Одно семейство: Nunito Sans (есть cyrillic/cyrillic-ext), переменные оси opsz и wght -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..700;1,6..12,400..600&display=swap" rel="stylesheet">
+<style>
+  /* ===== Токены: версия C «Мягкий премиум», палитра «Гранат» ===== */
+  :root{
+    --bg:#FAF1F2;          /* розовый туман */
+    --surface:#FFFBFB;
+    --hero:#F0D3D8;        /* пыльная роза первого экрана */
+    --ink:#2E1519;
+    --ink-soft:#4D2A30;
+    --muted:#74525A;
+    --plum:#8A2F45;        /* гранат: кнопки, акценты */
+    --on-plum:#FFFFFF;
+    --plum-deep:#6B2236;   /* фон CTA */
+    --cta-ink:#FBEFF1; --cta-soft:#E6C3CB; --cta-btn:#F5D9DF;
+    --line:#EEDCE0;
+    --sage-soft:#E2EEEA; --sage-ink:#2F6656;     /* плашка «Важно» — мятная */
+    --rose-soft:#FBE7DA; --rose-ink:#8C4A1F;     /* плашка «Осторожно» — абрикос */
+    --bubble:#F5E4E7;
+    --mark:#DCEDE6;        /* маркер — мята */
+    --dust:#C9A6AE;
+    --il-halo:#F8E4E8; --il-rose:#E58C9C; --il-blue:#BCC9E6; --il-sage:#C24E66; --il-line:#8A2F45;
+    --shadow-plum:rgba(107,34,54,.22);
+    --scrim:rgba(46,21,25,.40);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#1B1012; --surface:#25171A; --hero:#3A2228;
+      --ink:#F5E6E9; --ink-soft:#E2C9CF; --muted:#BC9AA2;
+      --plum:#F0A3B3; --on-plum:#2E0C15; --plum-deep:#30181E;
+      --cta-ink:#F8E9EC; --cta-soft:#D7B3BB; --cta-btn:#F0A3B3;
+      --line:#3E272C;
+      --sage-soft:#16302A; --sage-ink:#A6D8C8;
+      --rose-soft:#3A2416; --rose-ink:#F2C09E;
+      --bubble:#33202A; --mark:#22403A; --dust:#8F6A73;
+      --il-halo:#3E242A; --il-rose:#C46E7E; --il-blue:#8E9CC0; --il-sage:#D8697F; --il-line:#F5D9DF;
+      --shadow-plum:rgba(0,0,0,.45);
+      --scrim:rgba(0,0,0,.55);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+      --bg:#1B1012; --surface:#25171A; --hero:#3A2228;
+      --ink:#F5E6E9; --ink-soft:#E2C9CF; --muted:#BC9AA2;
+      --plum:#F0A3B3; --on-plum:#2E0C15; --plum-deep:#30181E;
+      --cta-ink:#F8E9EC; --cta-soft:#D7B3BB; --cta-btn:#F0A3B3;
+      --line:#3E272C;
+      --sage-soft:#16302A; --sage-ink:#A6D8C8;
+      --rose-soft:#3A2416; --rose-ink:#F2C09E;
+      --bubble:#33202A; --mark:#22403A; --dust:#8F6A73;
+      --il-halo:#3E242A; --il-rose:#C46E7E; --il-blue:#8E9CC0; --il-sage:#D8697F; --il-line:#F5D9DF;
+      --shadow-plum:rgba(0,0,0,.45);
+      --scrim:rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+
+  /* ===== База ===== */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-optical-sizing:auto;
+    font-size:19px;line-height:1.7;font-weight:400}
+  @media (max-width:420px){ body{font-size:18px} }
+  .col{max-width:33em;margin:0 auto;padding:0 20px}
+  p{margin:0 0 .85em;text-wrap:pretty}
+  h1,h2,h3,h4{text-wrap:balance;color:var(--ink)}
+  a{color:var(--plum);text-underline-offset:3px;text-decoration-thickness:1px}
+  :focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+  mark{color:inherit;background:linear-gradient(to top,var(--mark) 0 64%,transparent 64%);
+    padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ===== Первый экран ===== */
+  .hero{background:var(--hero);border-radius:0 0 40px 40px;padding:0 0 64px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:4px}
+  .logo{display:flex;flex-direction:column;line-height:1.15}
+  .logo b{font-size:19px;font-weight:700;color:var(--plum);letter-spacing:-.01em}
+  .logo span{font-size:14px;color:var(--ink-soft)}
+  .city{font-size:14px;color:var(--ink-soft);text-align:right}
+  .hero-grid{display:grid;gap:4px}
+  .gland-wrap{width:min(76vw,300px);margin:6px 0 0 -10px}
+  .gland-wrap svg{display:block;width:100%;height:auto}
+  h1{font-size:clamp(31px,8.2vw,46px);line-height:1.13;font-weight:600;letter-spacing:-.015em;margin:4px 0 16px}
+  .sub{font-size:1.02em;line-height:1.55;color:var(--ink-soft);margin:0 0 20px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--ink-soft);margin-bottom:22px}
+  .meta span{display:inline-flex;align-items:center;gap:7px}
+  .meta svg{width:16px;height:16px}
+
+  /* Медицинская проверка — место под карточку врача */
+  .review{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.55);border-radius:18px;padding:14px 16px;max-width:30em}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .review{background:rgba(255,255,255,.06)} }
+  :root[data-theme="dark"] .review{background:rgba(255,255,255,.06)}
+  .review .ph{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px dashed var(--plum);display:grid;place-items:center;color:var(--plum);opacity:.85}
+  .review .ph svg{width:22px;height:22px}
+  .review p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink-soft)}
+  .review p b{display:block;font-weight:650;color:var(--ink);margin-bottom:2px}
+
+  /* Иллюстрация: одно «дыхание» при загрузке */
+  .gland{transform-origin:160px 132px;animation:breathe 3.4s cubic-bezier(.4,0,.2,1) 1 both}
+  @keyframes breathe{0%{transform:scale(.93);opacity:0}30%{opacity:1}58%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+  /* ===== «Коротко» — белый лист, заходящий на мальву ===== */
+  .brief{background:var(--surface);border-radius:28px;padding:24px 22px 18px;margin:-40px -4px 36px;position:relative;box-shadow:0 18px 40px -28px var(--shadow-plum)}
+  .brief h2{font-size:21px;font-weight:600;margin:0 0 12px;line-height:1.3}
+  .brief ul{list-style:none;margin:0;padding:0}
+  .brief li{position:relative;padding:0 0 0 26px;margin:0 0 14px;line-height:1.6;text-wrap:pretty}
+  .brief li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50% 50% 50% 0;background:var(--il-sage);transform:rotate(-45deg)}
+
+  /* ===== Текст статьи ===== */
+  .lead{font-size:1.28em;line-height:1.42;font-weight:400;color:var(--plum);margin:8px 0 26px;letter-spacing:-.005em}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .lead{color:var(--ink)} }
+  :root[data-theme="dark"] .lead{color:var(--ink)}
+  .soft-q{font-style:italic;color:var(--ink-soft)}
+  h2{font-size:clamp(25px,6.2vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:72px 0 18px;scroll-margin-top:76px}
+  h3{font-size:1.12em;line-height:1.3;font-weight:650;margin:42px 0 12px;scroll-margin-top:76px}
+  h4{font-size:1em;line-height:1.4;font-weight:650;margin:26px 0 6px}
+
+  /* Оглавление */
+  .toc{margin:34px 0 30px;padding:22px 0 6px;border-top:1px solid var(--line)}
+  .toc h2{font-size:18px;font-weight:600;margin:0 0 10px;color:var(--muted);letter-spacing:0}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{margin:0}
+  .toc a{display:block;padding:10px 0 12px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);line-height:1.45}
+  .toc a small{display:block;font-size:14px;color:var(--muted);margin-bottom:2px}
+
+  /* Сноски: маленькая пилюля, зона нажатия 36×34 */
+  .fn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:19px;padding:0 5px;margin:0 1px 0 3px;
+    border-radius:8px;background:var(--bubble);color:var(--plum);font-size:12.5px;font-weight:700;line-height:1;text-decoration:none;
+    vertical-align:.32em;font-variant-numeric:tabular-nums;cursor:pointer}
+  .fn::after{content:"";position:absolute;inset:-8px -8px -7px -8px}
+  .fn:hover{background:var(--line)}
+
+  /* Плашки: только два вида */
+  .note{border-radius:20px;padding:18px 20px 6px;margin:26px 0;font-size:.95em}
+  .note-h{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin-bottom:8px}
+  .note-h svg{width:20px;height:20px;flex:none}
+  .note p{margin-bottom:.7em}
+  .note strong{font-weight:650}
+  .note-important{background:var(--sage-soft)}
+  .note-important .note-h{color:var(--sage-ink)}
+  .note-caution{background:var(--rose-soft)}
+  .note-caution .note-h{color:var(--rose-ink)}
+
+  /* Цитаты из комментариев — пузырь, как в Instagram-обсуждении */
+  .voice{margin:30px 0 34px}
+  .voice blockquote{margin:0;background:var(--bubble);border-radius:24px 24px 24px 6px;padding:18px 20px 6px;font-size:.95em;line-height:1.62}
+  .voice blockquote p{margin-bottom:.7em}
+  .voice figcaption{display:flex;align-items:center;gap:12px;margin:12px 0 0 2px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+  .voice figcaption b{display:block;color:var(--ink);font-weight:650;font-size:15.5px}
+  .ava{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage-ink);font-weight:700;font-size:16px}
+
+  /* Панели с цифрами */
+  .panel{background:var(--surface);border-radius:24px;padding:22px 20px;margin:28px 0}
+  .stat-num{font-size:58px;line-height:1;font-weight:300;color:var(--plum);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;margin-bottom:14px}
+  .stat-num span{font-size:.6em;vertical-align:.22em;margin-right:.08em}
+  .dots{display:grid;gap:8px;margin:0 0 16px}
+  .dots .row{display:grid;grid-template-columns:7.2em 1fr;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+  .dots i{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--plum);margin-right:5px;opacity:.9}
+  .dots .row:first-child i{background:var(--dust)}
+  .panel figcaption p, .panel > p{font-size:.92em;line-height:1.6}
+  .panel figcaption p:last-child{margin-bottom:0}
+
+  .methods{list-style:none;padding:6px 20px;margin:22px 0 26px;background:var(--surface);border-radius:24px}
+  .methods li{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .methods li:last-child{border-bottom:0}
+  .methods svg{width:34px;height:34px;color:var(--plum);margin-top:2px}
+  .methods b{display:block;font-weight:650;font-size:1em;line-height:1.3;margin-bottom:2px}
+  .methods p{margin:0;font-size:.9em;line-height:1.55;color:var(--ink)}
+
+  .chart-t{font-weight:650;font-size:16px;line-height:1.4;margin:0 0 14px}
+  .bar{margin:12px 0 4px}
+  .bar .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+  .bar .lbl b{font-weight:650;font-variant-numeric:tabular-nums}
+  .track{height:14px;border-radius:7px;background:var(--bg);overflow:hidden}
+  .fill{height:100%;border-radius:7px}
+
+  /* ===== Пять шагов — единственная нумерация ===== */
+  .steps{list-style:none;margin:30px 0 0;padding:0}
+  .step{position:relative;display:grid;grid-template-columns:42px 1fr;gap:16px;padding-bottom:30px}
+  .step:not(:last-child)::before{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:1.5px;background:var(--line)}
+  .step-n{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--plum);color:var(--plum);display:grid;place-items:center;
+    font-weight:600;font-size:18px;font-variant-numeric:lining-nums tabular-nums;background:var(--bg)}
+  .step h3{margin:6px 0 10px}
+  .step-b{min-width:0}
+  .step-b > p:last-child{margin-bottom:0}
+  .plain{margin:0;padding-left:1.1em}
+  .plain li{margin:0 0 .5em;padding-left:.2em}
+  .plain li::marker{color:var(--plum)}
+
+  /* Чек-лист */
+  .check{list-style:none;margin:10px 0 16px;padding:4px 16px;background:var(--surface);border-radius:20px}
+  .check li{border-bottom:1px solid var(--line)}
+  .check li:last-child{border-bottom:0}
+  .check label{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 0;cursor:pointer;line-height:1.4;font-size:.95em}
+  .check input{position:absolute;opacity:0;width:24px;height:24px;margin:0;left:0}
+  .box{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--muted);display:grid;place-items:center;color:transparent;background:var(--surface);transition:background .15s,border-color .15s}
+  .box svg{width:15px;height:15px}
+  .check input:checked + .box{background:var(--plum);border-color:var(--plum);color:var(--on-plum)}
+  .check input:focus-visible + .box{outline:3px solid var(--plum);outline-offset:3px}
+
+  /* Кнопки */
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 20px;border-radius:16px;
+    background:var(--plum);color:var(--on-plum);font:inherit;font-size:17px;font-weight:650;line-height:1.2;text-decoration:none;text-align:center;border:0;cursor:pointer}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn:hover{filter:brightness(1.08)}
+  .step .btn{margin:0 0 18px}
+
+  /* Финал */
+  .final{font-size:1.2em;line-height:1.5;font-weight:500;margin:56px 0 22px;padding-top:30px;border-top:1px solid var(--line)}
+  .final p{margin-bottom:.5em}
+  .sign{color:var(--muted);margin-bottom:36px}
+
+  /* CTA */
+  .cta{background:var(--plum-deep);color:var(--cta-ink);border-radius:32px;padding:30px 22px 24px;margin:20px -4px 40px;scroll-margin-top:70px}
+  .cta h2{color:var(--cta-ink);font-size:clamp(23px,5.8vw,28px);margin:0 0 14px}
+  .cta p{font-size:.95em}
+  .cta ul{list-style:none;margin:0 0 22px;padding:0;font-size:.95em}
+  .cta li{position:relative;padding-left:24px;margin:0 0 10px;line-height:1.55}
+  .cta li::before{content:"";position:absolute;left:3px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--il-sage)}
+  .cta .btn{background:var(--cta-btn);color:var(--plum-deep)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cta .btn{color:var(--on-plum)} }
+  :root[data-theme="dark"] .cta .btn{color:var(--on-plum)}
+  .cta small{display:block;margin-top:14px;font-size:14.5px;color:var(--cta-soft);text-align:center}
+  .cta :focus-visible{outline-color:var(--cta-ink)}
+
+  /* Источники и дисклеймер */
+  details.src{margin:10px 0 0;border-top:1px solid var(--line);padding-top:6px}
+  details.src summary{cursor:pointer;font-weight:650;min-height:48px;display:flex;align-items:center;list-style:none}
+  details.src summary::-webkit-details-marker{display:none}
+  details.src summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--plum);border-bottom:2px solid var(--plum);transform:rotate(45deg);margin-left:12px;margin-top:-4px;transition:transform .2s}
+  details.src[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+  details.src ol{padding-left:1.4em;margin:6px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
+  details.src li{margin:0 0 12px;word-break:break-word;scroll-margin-top:80px}
+  details.src li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+  .disclaimer{font-size:14.5px;line-height:1.55;color:var(--muted);margin:22px 0 0}
+  main{padding-bottom:130px}
+
+  /* ===== Индикатор главы ===== */
+  .chapbar{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+    transform:translateY(-100%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
+  .chapbar.show{transform:none;visibility:visible;transition:transform .28s ease}
+  .chap-btn{display:flex;align-items:center;gap:12px;width:100%;max-width:33em;margin:0 auto;min-height:56px;padding:8px 20px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .chap-txt{flex:1;min-width:0;display:flex;align-items:baseline;gap:12px;line-height:1.25}
+  .chap-n{flex:none;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chap-t{font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chap-btn svg{width:18px;height:18px;flex:none;color:var(--plum);transition:transform .2s}
+  .chap-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .chap-progress{height:2px;background:var(--line)}
+  .chap-progress i{display:block;height:100%;background:var(--plum);transform-origin:0 50%;transform:scaleX(0)}
+  .chap-menu{max-width:33em;margin:0 auto;padding:4px 20px 14px}
+  .chap-menu a{display:block;padding:11px 0;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);line-height:1.35}
+  .chap-menu a small{display:block;font-size:13.5px;color:var(--muted)}
+  .chap-menu a[aria-current="true"]{color:var(--plum);font-weight:650}
+
+  /* ===== Плавающая кнопка ===== */
+  .floating{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+    transform:translateY(120%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
+  .floating.show{transform:none;visibility:visible;transition:transform .28s ease}
+  .floating .btn{max-width:520px;margin:0 auto;white-space:nowrap;box-shadow:0 14px 30px -12px var(--shadow-plum)}
+
+  /* ===== Шторка источника ===== */
+  .sheet-bg{position:fixed;inset:0;z-index:40;background:var(--scrim);opacity:0;transition:opacity .25s}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;margin:0 auto;background:var(--surface);color:var(--ink);
+    border-radius:28px 28px 0 0;padding:10px 22px calc(26px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;overscroll-behavior:contain;
+    box-shadow:0 -20px 50px -20px var(--shadow-plum);transform:translateY(105%);transition:transform .28s cubic-bezier(.3,.7,.3,1)}
+  .sheet-open .sheet-bg{opacity:1}
+  .sheet-open .sheet{transform:none}
+  .sheet-grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 6px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .sheet-head h2{margin:0;font-size:17px;font-weight:650;color:var(--muted)}
+  .sheet-x{width:48px;height:48px;margin-right:-12px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .sheet-x svg{width:22px;height:22px}
+  .sheet-body{font-size:17px;line-height:1.6;margin-top:4px;word-break:break-word}
+  .sheet-body a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+
+  /* Таблица значений (только для лид-магнита ОАК) */
+  .vals{background:var(--surface);border-radius:24px;padding:18px 20px 6px;margin:26px 0}
+  .vals h4{margin:0 0 4px;font-size:15px;color:var(--muted);font-weight:650}
+  .vals dl{margin:0}
+  .vals .r{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+  .vals .r:first-child{border-top:0}
+  .vals dt{font-weight:600;line-height:1.35}
+  .vals dt small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+  .vals dd{margin:0;text-align:right;font-variant-numeric:lining-nums tabular-nums;color:var(--plum);font-weight:650;line-height:1.45;min-width:0}
+  .vals dd span{display:block;white-space:nowrap}
+  /* Две колонки сравнения */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 26px}
+  .vs > div{background:var(--surface);border-radius:20px;padding:16px 15px 8px}
+  .vs h4{margin:0 0 4px;font-size:16px}
+  .vs .up{display:block;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+  .vs p{font-size:.86em;line-height:1.5;margin:2px 0 .4em}
+  .vs > div{min-width:0}
+  /* Кнопки-показатели в «Коротко» */
+  .find-h{font-size:15px;font-weight:650;color:var(--muted);margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .chips a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--bubble);color:var(--ink);
+    text-decoration:none;font-size:15px;font-weight:600;line-height:1.2}
+  .chips a:hover{background:var(--line)}
+  /* Карточка показателя: название, оптимум, что значит выше/ниже */
+  .ind{background:var(--surface);border-radius:24px;padding:18px 18px 8px;margin:18px 0;scroll-margin-top:76px}
+  .ind header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin-bottom:10px}
+  .ind h3{margin:0;font-size:1.08em}
+  .opt{margin:0;font-size:14.5px;line-height:1.4;font-weight:650;color:var(--plum);font-variant-numeric:lining-nums tabular-nums}
+  .opt span{display:block}
+  .dir{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .dir p{margin:0;font-size:.93em;line-height:1.6;min-width:0}
+  .arr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;margin-top:1px}
+  .arr.up{background:var(--rose-soft);color:var(--rose-ink)}
+  .arr.dn{background:var(--sage-soft);color:var(--sage-ink)}
+  .ind-note{font-size:.9em;line-height:1.6;color:var(--ink-soft);margin:0 0 .7em}
+  .dir + .ind-note{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+  details.more{margin:26px 0}
+  details.more summary{font-size:1em}
+  .cheat{margin-top:48px;scroll-margin-top:76px}
+  .cheat h4{font-size:17px;color:var(--ink)}
+  /* Цена */
+  .price{scroll-margin-top:76px;padding-bottom:20px}
+  .price h4{font-size:17px;color:var(--ink);margin-bottom:8px}
+  .price p{font-size:.92em;line-height:1.6}
+  .price .total dt,.price .total dd{font-weight:700;font-size:1.08em}
+  .price .total{border-top:1.5px solid var(--ink-soft)}
+  .price-warn{background:var(--rose-soft);color:var(--ink);border-radius:16px;padding:12px 14px;margin:14px 0 12px}
+  .price-warn b{color:var(--rose-ink)}
+  .price .btn{margin:16px 0 12px}
+  .price .old{color:var(--muted);font-weight:400;font-size:.85em;margin-right:6px}
+  .save{display:inline-block;background:var(--sage-soft);color:var(--sage-ink);font-weight:700;font-size:.92em;border-radius:999px;padding:6px 14px;margin:6px 0 4px}
+  .vals dt{flex:1 1 auto;min-width:0}
+  .vals dd{flex:none}
+  .cheat .price-src{margin-top:8px}
+  .price-src{font-size:13.5px!important;color:var(--muted);margin:0}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .gland{animation:none}
+    .chapbar,.floating,.sheet,.sheet-bg,.box,.chap-btn svg,details.src summary::after{transition:none!important}
+  }
+</style>
+
+<!-- Спрайт иконок -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- Индикатор главы: появляется после первого экрана -->
+<div class="chapbar" id="chapbar">
+  <button class="chap-btn" id="chapBtn" type="button" aria-expanded="false" aria-controls="chapMenu">
+    <span class="chap-txt"><span class="chap-n" id="chapN">Часть 1 из 4</span><span class="chap-t" id="chapT">Что такое норма</span></span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <nav class="chap-menu" id="chapMenu" hidden aria-label="Главы статьи">
+    <a href="#part1" data-i="0"><small>Часть 1 из 4</small>Что такое норма</a>
+    <a href="#part2" data-i="1"><small>Часть 2 из 4</small>Эритроцитарные показатели</a>
+    <a href="#part3" data-i="2"><small>Часть 3 из 4</small>Лейкограмма</a>
+    <a href="#part4" data-i="3"><small>Часть 4 из 4</small>Нейтрофилы, лимфоциты, моноциты</a>
+    <a href="#cheat"><small>В конце</small>Шпаргалка: нормы</a>
+    <a href="#price"><small>В конце</small>Сколько стоит сдать</a>
+  </nav>
+  <div class="chap-progress" aria-hidden="true"><i id="chapProg"></i></div>
+</div>
+
+<header class="hero" id="hero">
+  <div class="col">
+    <div class="top">
+      <div class="logo"><b>SmartLab</b><span>анализы на дому</span></div>
+      <div class="city">Алматы и Астана</div>
+    </div>
+
+    <div class="hero-grid">
+      <!-- Авторская иллюстрация: капля крови и эритроциты-«диски» с углублением в центре -->
+      <div class="gland-wrap">
+        <svg viewBox="0 0 320 250" role="img" aria-label="Капля крови, рядом — эритроциты в виде дисков с углублением в центре">
+          <circle cx="160" cy="128" r="112" style="fill:var(--il-halo)"/>
+          <g class="gland">
+            <path d="M156 26 C150 40 96 104 94 150 C92 192 122 222 160 222 C198 222 228 192 226 150 C224 104 170 40 164 26 C162 21 158 21 156 26 Z" style="fill:var(--il-rose)"/>
+            <ellipse cx="128" cy="150" rx="11" ry="24" transform="rotate(18 128 150)" style="fill:var(--il-halo)" opacity=".55"/>
+            <circle cx="236" cy="178" r="30" style="fill:var(--il-sage)"/>
+            <circle cx="236" cy="178" r="12" style="fill:var(--il-halo)" opacity=".5"/>
+            <circle cx="92" cy="84" r="22" style="fill:var(--il-blue)"/>
+            <circle cx="92" cy="84" r="9" style="fill:var(--il-halo)" opacity=".6"/>
+            <circle cx="262" cy="118" r="14" style="fill:var(--il-sage)" opacity=".85"/>
+            <circle cx="262" cy="118" r="5.5" style="fill:var(--il-halo)" opacity=".5"/>
+          </g>
+          <circle cx="268" cy="54" r="6" style="fill:var(--il-sage)" opacity=".8"/>
+          <circle cx="56" cy="214" r="4" style="fill:var(--il-blue)"/>
+        </svg>
+      </div>
+
+      <div class="hero-text">
+        <h1>Общий анализ крови: расшифровка и реальные нормы</h1>
+        <p class="sub">Что на самом деле значит «норма» на бланке — и что можно заподозрить по эритроцитам, тромбоцитам и лейкоцитам</p>
+        <div class="meta">
+          <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6V8l2.3 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>7 минут чтения</span>
+          <span>Команда SmartLab</span>
+        </div>
+        <!-- Медицинская проверка: после проверки заменить круг на фото врача, строки — на имя и специальность -->
+        <div class="review">
+          <div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <p><b>Текст проходит проверку у врача SmartLab.</b>После проверки здесь появятся имя и специальность врача.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="col">
+
+    <section class="brief" aria-labelledby="brief-h">
+      <h2 id="brief-h">Коротко, если нет 7 минут</h2>
+      <ul>
+        <li>Норма на бланке — коридор, в который попадают 95% здоровых людей. Цифра чуть за рамками — не всегда болезнь, а цифра в норме — не всегда гарантия. Важны сочетания показателей и их изменение.</li>
+        <li>По эритроцитарным показателям можно косвенно заподозрить дефициты железа, В9, В12.</li>
+        <li>Лейкограмма — базовая оценка иммунитета: по ней видны признаки воспаления, аллергии, паразитов и разница между бактериальной и вирусной инфекцией.</li>
+      </ul>
+      <p class="find-h">Ищете свой показатель? Нажмите на него:</p>
+      <nav class="chips" aria-label="Показатели">
+        <a href="#i-hb">Гемоглобин</a><a href="#i-hb">Эритроциты</a><a href="#i-mcv">MCV, MCH, MCHC</a><a href="#i-hct">Гематокрит</a><a href="#i-plt">Тромбоциты</a><a href="#i-wbc">Лейкоциты</a><a href="#i-neu">Нейтрофилы</a><a href="#i-lym">Лимфоциты</a><a href="#i-mon">Моноциты</a><a href="#i-esr">СОЭ</a><a href="#i-eos">Эозинофилы</a><a href="#i-bas">Базофилы</a>
+      </nav>
+    </section>
+
+    <p class="lead">Клинический анализ крови очень простой, но очень информативный, по нему мы можем увидеть очень многое.</p>
+
+    <p>Сегодня также поговорим о том, что такое «реальные» нормы: почему цифра в коридоре ещё не гарантия, а выход за рамки — не всегда болезнь. Если смотреть на каждую цифру отдельно, многое можно пропустить.</p>
+    <p>Большинство людей не любят сдавать анализы, и, как мне кажется, это отчасти из-за незнания того, как их прочитать и что с ними потом вообще делать.</p>
+    <p>К сожалению, в поликлиниках не всегда дают направления на сдачу всех необходимых исследований, и, тем более, не объясняют, о чём они говорят. Всегда один ответ: <span class="soft-q">«Всё в норме, можете быть свободны. Вам плохо? У вас по анализам всё нормально».</span></p>
+    <p>Иногда даже на руки их не отдают. В этом есть определённый минус, т.к. вы совсем не понимаете, что там написано и всё ли у вас хорошо.</p>
+
+    <nav class="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h">В статье</h2>
+      <ol>
+        <li><a href="#part1"><small>Часть 1</small>Что такое «норма» в анализе</a></li>
+        <li><a href="#part2"><small>Часть 2</small>Эритроцитарные показатели</a></li>
+        <li><a href="#part3"><small>Часть 3</small>Лейкограмма — базовая оценка иммунитета</a></li>
+        <li><a href="#part4"><small>Часть 4</small>Нейтрофилы, лимфоциты и моноциты</a></li>
+        <li><a href="#cheat"><small>В конце</small>Шпаргалка: нормы для взрослых</a></li>
+        <li><a href="#price"><small>В конце</small>Сколько стоит сдать</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===== Часть 1 ===== -->
+    <h2 id="part1" data-part="0" data-chap="Что такое норма">Что такое «норма» в анализе</h2>
+    <p>Референсные значения — диапазон, в который попадают 95% результатов здоровых людей<a class="fn" href="#s6" data-src="6" aria-label="Источник 6">6</a>. Из этого следуют две важные вещи.</p>
+    <div class="vs">
+      <div>
+        <h4>За рамками — не всегда болезнь</h4>
+        <p>Примерно у 5% здоровых людей показатель выходит за коридор. Небольшое отклонение без жалоб часто просто пересдают и смотрят в динамике.</p>
+      </div>
+      <div>
+        <h4>В рамках — не всегда порядок</h4>
+        <p>Гемоглобин в норме, а ферритин низкий — это скрытый дефицит железа. <mark>Одна цифра говорит меньше, чем сочетание.</mark></p>
+      </div>
+    </div>
+    <p>Поэтому смотрят не каждую цифру по отдельности, а картину целиком — вместе с жалобами, другими анализами и тем, как показатели менялись со временем.</p>
+    <p>Цифры ниже — ориентиры для взрослых по международным рекомендациям и медицинскому справочнику MSD. Референс на бланке вашей лаборатории может немного отличаться.</p>
+    <p>Итак, что мы можем увидеть по общему анализу крови?</p>
+
+    <!-- ===== Часть 2 ===== -->
+    <h2 id="part2" data-part="1" data-chap="Эритроцитарные показатели">Эритроцитарные показатели</h2>
+    <p>Эритроциты — это красные кровяные клетки крови, важнейшие переносчики кислорода. По их количеству, концентрации в них гемоглобина, их форме и размеру мы можем косвенно заподозрить дефициты железа, В9, В12, а также некоторые другие патологии.</p>
+
+    <article class="ind" id="i-hb">
+      <header><h3>Гемоглобин и эритроциты</h3><p class="opt"><span>анемия: Hb жен. &lt; 120, муж. &lt; 130 г/л</span><span>эр. обычно жен. 4,0–5,2, муж. 4,5–5,9 ×10¹²/л</span></p></header>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b><strong>Анемия.</strong> Это обычно низкий уровень гемоглобина и эритроцитов. У беременных порог анемии — 110 г/л<a class="fn" href="#s7" data-src="7" aria-label="Источник 7">7</a>.</p></div>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Чаще всего — обезвоживание. Если пьёте достаточно, высокие гемоглобин и эритроциты — повод исключить эритроцитоз: его дают курение, болезни лёгких, остановки дыхания во сне, реже — болезнь крови (истинная полицитемия). Гемоглобин выше 160 у женщин и 165 у мужчин — к врачу<a class="fn" href="#s2" data-src="2" aria-label="Источник 2">2</a>. Дефицит В12, наоборот, обычно даёт анемию — низкий гемоглобин при высоком MCV.</p></div>
+    </article>
+
+    <article class="ind" id="i-mcv">
+      <header><h3>MCV, MCH, MCHC</h3><p class="opt"><span>MCV 80–100 фл</span><span>MCH 27–33 пг</span></p></header>
+      <p class="ind-note">MCV — средний объём эритроцита, MCH — сколько в нём гемоглобина, MCHC — его концентрация.</p>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>MCV и MCH повышаются при дефиците В12, В9, а также при алкоголе, болезнях печени, гипотиреозе. MCHC при этом обычно в норме.</p></div>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b>Все три снижаются при дефиците железа; реже — при наследственных формах анемии (талассемия).</p></div>
+    </article>
+
+    <article class="ind" id="i-hct">
+      <header><h3>Гематокрит</h3><p class="opt"><span>обычно жен. 36–46%</span><span>муж. 41–51%</span></p></header>
+      <p class="ind-note">Доля эритроцитов в крови. Меняется вместе с гемоглобином.</p>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Обезвоживание; если пьёте достаточно — те же причины, что и у высокого гемоглобина: курение, болезни лёгких, эритроцитоз.</p></div>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b>Анемия, кровопотеря, избыток жидкости.</p></div>
+    </article>
+
+    <article class="ind" id="i-plt">
+      <header><h3>Тромбоциты</h3><p class="opt"><span>150–400 ×10⁹/л</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Высокие тромбоциты часто при дефиците железа. Либо при активном воспалительном процессе в организме. Но к ним стоит отнестись серьёзно: в большом британском исследовании у людей с тромбоцитами выше 400 рак в течение года находили примерно у 12% мужчин и 6% женщин — в 2–3 раза чаще обычного<a class="fn" href="#s8" data-src="8" aria-label="Источник 8">8</a>. <mark>Стойкое повышение без понятной причины обязательно покажите врачу.</mark></p></div>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b>Вирусные инфекции, дефицит В12 и В9, болезни печени, некоторые лекарства, аутоиммунные болезни.</p></div>
+    </article>
+
+    <p>Также по клиническому анализу крови можно заподозрить и выявить многие заболевания крови. Они, к счастью, встречаются редко. И <mark>при заболеваниях крови показатели, как правило, сильно выходят за референсы</mark>.</p>
+
+    <!-- ===== Часть 3 ===== -->
+    <h2 id="part3" data-part="2" data-chap="Лейкограмма">Лейкограмма — базовая оценка иммунитета</h2>
+
+    <article class="ind" id="i-wbc">
+      <header><h3>Лейкоциты</h3><p class="opt"><span>обычно 4–11 ×10⁹/л</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Чаще всего воспаление или инфекция, нередко бактериальная. Также стресс, курение, беременность, приём гормонов-глюкокортикоидов.</p></div>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b>Возможное снижение иммунитета. Бывает после вирусных инфекций и от некоторых лекарств, а у части здоровых людей лейкоциты от природы чуть ниже. Стойко ниже 4 — повод разобраться с врачом.</p></div>
+    </article>
+
+    <article class="ind" id="i-esr">
+      <header><h3>СОЭ</h3><p class="opt"><span>до: муж. возраст ÷ 2</span><span>жен. (возраст+10) ÷ 2 мм/ч</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Признаки воспаления. Об этом нам подскажет высокая СОЭ. Хотя СОЭ может повышаться при анемии, низком гемоглобине и без воспаления.</p></div>
+      <p class="ind-note">Верхняя граница СОЭ растёт с возрастом и у женщин выше, чем у мужчин<a class="fn" href="#s3" data-src="3" aria-label="Источник 3">3</a>.</p>
+    </article>
+
+    <h3>Как отличить бактериальную и вирусную инфекции</h3>
+    <div class="vs">
+      <div>
+        <h4>Бактериальная</h4>
+        <span class="up">Выше</span>
+        <p>нейтрофилы, лейкоциты, СОЭ (значительно)</p>
+        <span class="up">Ниже</span>
+        <p>лимфоциты</p>
+      </div>
+      <div>
+        <h4>Вирусная</h4>
+        <span class="up">Выше</span>
+        <p>лимфоциты, иногда моноциты, СОЭ (умеренно)</p>
+        <span class="up">Ниже</span>
+        <p>нейтрофилы, иногда лейкоциты</p>
+      </div>
+    </div>
+    <p>Это тенденция, а не правило: точно различить инфекции по одному анализу крови нельзя — врач смотрит ещё и на симптомы.</p>
+
+    <h3>Аллергия и паразиты</h3>
+    <p>Признаки аллергии и паразитов — высокие эозинофилы и/или базофилы.</p>
+
+    <article class="ind" id="i-eos">
+      <header><h3>Эозинофилы</h3><p class="opt"><span>обычно до 5%</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Аллергические реакции, бронхиальная астма, аллергические болезни кожи, глистные инвазии, некоторые лекарства.</p></div>
+      <p class="ind-note"><b>Учитывайте:</b> при паразитарных инвазиях эозинофилы могут быть и в норме — <mark>это лишь косвенная оценка, никаких гарантий</mark>.</p>
+    </article>
+
+    <article class="ind" id="i-bas">
+      <header><h3>Базофилы</h3><p class="opt"><span>обычно до 1%</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Возможны аллергические реакции, бронхиальная астма.</p></div>
+      <p class="ind-note"><b>Не пропустите:</b> стойко высокие базофилы — повод показать анализ врачу. Среди причин бывают сниженная функция щитовидной железы и болезни костного мозга, в том числе <strong>хронический миелолейкоз</strong><a class="fn" href="#s4" data-src="4" aria-label="Источник 4">4</a>.</p>
+    </article>
+
+    <p>Возможна и паразитарная инвазия, особенно в сочетании с высокими эозинофилами. Эозинофилы повышают прежде всего гельминты — паразитические черви. Лямблии эозинофилы обычно не повышают, их ищут анализом кала<a class="fn" href="#s5" data-src="5" aria-label="Источник 5">5</a>.</p>
+    <p>Если эозинофилы выше 5%, а базофилы — выше 1%, причину ищут отдельными анализами: по одному общему анализу крови паразитов не подтвердить.</p>
+
+    <details class="src more">
+      <summary>Дополнительные маркеры: ЭКБ и IgE общий</summary>
+      <ul class="methods">
+        <li>
+          <svg viewBox="0 0 34 34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13 5h8M14 5v17a3 3 0 0 0 6 0V5"/><path d="M14 15h6"/></g></svg>
+          <div><b>Эозинофильный катионный белок (ЭКБ)</b><p>Дополнительный маркер, его используют в основном при бронхиальной астме. Повышается и при других аллергических реакциях; для поиска паразитов это не основной тест.</p></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 5c0 0-8 9.5-8 15a8 8 0 0 0 16 0c0-5.5-8-15-8-15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <div><b>Иммуноглобулин Е общий (IgE общий)</b><p>Оценивается в сочетании с другими параметрами. Повышение может говорить как о наличии паразитов, так и просто об аллергии, и в том числе об аллергии на фоне паразитов.</p></div>
+        </li>
+      </ul>
+    </details>
+
+    <!-- ===== Часть 4 ===== -->
+    <h2 id="part4" data-part="3" data-chap="Нейтрофилы, лимфоциты, моноциты">Нейтрофилы, лимфоциты и моноциты</h2>
+    <p>В лейкоцитарной формуле проценты — это доли от всех лейкоцитов. Надёжнее смотреть абсолютные числа (×10⁹/л): их тоже пишут на бланке. Процент может «выйти за норму» просто потому, что изменилась доля других клеток.</p>
+
+    <article class="ind" id="i-neu">
+      <header><h3>Нейтрофилы</h3><p class="opt"><span>обычно 40–75%</span><span>1,8–7,7 ×10⁹/л</span></p></header>
+      <p class="ind-note">Клетки иммунной системы, отвечающие за быстрое (острое) реагирование на инфекцию, особенно бактериальную.</p>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Бактериальные инфекции, воспаление, стресс, приём глюкокортикоидов.</p></div>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b>Меньше 1,5 ×10⁹/л — нейтропения. Бывает после вирусных инфекций и от лекарств. Стойкое снижение — к врачу.</p></div>
+    </article>
+
+    <article class="ind" id="i-lym">
+      <header><h3>Лимфоциты</h3><p class="opt"><span>обычно 20–40%</span><span>1,0–4,0 ×10⁹/л</span></p></header>
+      <p class="ind-note">Главные «борцы» с вирусами; они же отвечают за иммунную память.</p>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Чаще всего — вирусная инфекция, в том числе недавно перенесённая. Стойко выше 4 ×10⁹/л у взрослого без инфекции — повод показать анализ врачу.</p></div>
+    </article>
+
+    <article class="ind" id="i-mon">
+      <header><h3>Моноциты</h3><p class="opt"><span>обычно 2–10%</span><span>до 1,0 ×10⁹/л</span></p></header>
+      <p class="ind-note">Часть иммунной защиты: убирают микробы и погибшие клетки.</p>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Чаще — при выздоровлении после инфекций и при хроническом воспалении. Диагноза «хроническая вирусная нагрузка» по моноцитам не ставят: если есть подозрение на герпесвирусную инфекцию, её проверяют отдельными анализами. Стойко выше 1 ×10⁹/л — к врачу.</p></div>
+    </article>
+
+    <!-- ===== Шпаргалка ===== -->
+    <div class="vals cheat" id="cheat" role="group" aria-labelledby="cheat-h">
+      <h4 id="cheat-h">Шпаргалка: нормы для взрослых</h4>
+      <dl>
+        <div class="r"><dt>Гемоглобин<small>г/л, анемия ниже</small></dt><dd><span>жен. 120</span><span>муж. 130</span></dd></div>
+        <div class="r"><dt>Эритроциты<small>×10¹²/л</small></dt><dd><span>жен. 4,0–5,2</span><span>муж. 4,5–5,9</span></dd></div>
+        <div class="r"><dt>MCV<small>фл</small></dt><dd>80–100</dd></div>
+        <div class="r"><dt>Гематокрит<small>%</small></dt><dd><span>жен. 36–46</span><span>муж. 41–51</span></dd></div>
+        <div class="r"><dt>Тромбоциты<small>×10⁹/л</small></dt><dd>150–400</dd></div>
+        <div class="r"><dt>Лейкоциты<small>×10⁹/л</small></dt><dd>4–11</dd></div>
+        <div class="r"><dt>Нейтрофилы</dt><dd>40–75%</dd></div>
+        <div class="r"><dt>Лимфоциты</dt><dd>20–40%</dd></div>
+        <div class="r"><dt>Моноциты</dt><dd>2–10%</dd></div>
+        <div class="r"><dt>СОЭ<small>до, мм/ч</small></dt><dd><span>муж. возраст ÷ 2</span><span>жен. (возраст+10) ÷ 2</span></dd></div>
+        <div class="r"><dt>Эозинофилы</dt><dd>до 5%</dd></div>
+        <div class="r"><dt>Базофилы</dt><dd>до 1%</dd></div>
+      </dl>
+      <p class="price-src">Ориентиры по рекомендациям ВОЗ и справочнику MSD. Референс на бланке вашей лаборатории может немного отличаться.</p>
+    </div>
+
+    <!-- ===== Цена (invitro.kz, Алматы, 27.11.2026) ===== -->
+    <section class="vals price" id="price" aria-labelledby="price-h">
+      <h4 id="price-h">Сколько стоит сдать</h4>
+      <p class="price-lead">Все показатели из этой статьи входят в один анализ INVITRO — <b>«Клинический анализ крови: общий анализ, лейкоформула, СОЭ»</b> (№ 1515КЗХ).</p>
+      <dl>
+        <div class="r"><dt>Анализ<small>№ 1515КЗХ</small></dt><dd><s class="old">2&nbsp;865&nbsp;₸</s> 1&nbsp;950&nbsp;₸</dd></div>
+        <div class="r"><dt>Взятие крови из вены</dt><dd>1&nbsp;450&nbsp;₸</dd></div>
+        <div class="r total"><dt>Итого</dt><dd><s class="old">4&nbsp;315&nbsp;₸</s> 3&nbsp;400&nbsp;₸</dd></div>
+      </dl>
+      <p class="save">−915&nbsp;₸</p>
+      <p class="price-warn"><b>Не путайте с «Общим анализом крови» (№&nbsp;5KZ, 520&nbsp;₸).</b> В нём нет лейкоцитарной формулы и СОЭ — то есть нейтрофилов, лимфоцитов, моноцитов, эозинофилов, базофилов и СОЭ из третьей и четвёртой частей.</p>
+      <p class="price-extra">Зачёркнуто — общий анализ, лейкоформула и СОЭ по отдельности. Выезд на дом бесплатный при заказе от 10&nbsp;000&nbsp;₸ — можно добавить, например, ферритин (3&nbsp;050&nbsp;₸).</p>
+      <p class="price-extra"><b>Дополнительные маркеры</b>, если их назначит врач: IgE общий — 4&nbsp;550&nbsp;₸ (или ImmunoCAP — 3&nbsp;340&nbsp;₸), ЭКБ — 10&nbsp;500&nbsp;₸. Взятие крови одно на все анализы.</p>
+      <a class="btn wa" href="#cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Сдать с выездом на дом</a>
+      <p class="price-src">Цены INVITRO в Алматы по invitro.kz на 27.11.2026; в Астане могут отличаться.</p>
+    </section>
+
+    <aside class="note note-important">
+      <div class="note-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/></svg>Важно</div>
+      <p>Учитывайте, что эта информация представлена исключительно для ознакомления. Её цель — не дать вам конкретное руководство к действию, а помочь понять свой анализ.</p>
+      <p>Если у вас есть жалобы на здоровье — пожалуйста, обязательно обратитесь к врачу, который назначит вам обследования и поставит диагноз.</p>
+    </aside>
+
+    <p>Спасибо за чтение.</p>
+    <p class="sign">— Команда SmartLab</p>
+
+    <section class="cta" id="cta" aria-labelledby="cta-h">
+      <h2 id="cta-h">Когда будете готовы — вот как мы можем помочь</h2>
+      <p>Если не хочется самим разбираться в цифрах, напишите нам. Расскажите, что беспокоит и что уже сдавали.</p>
+      <ul>
+        <li>Подберём анализы под вашу ситуацию, без лишнего — чтобы сдать сразу всё нужное и прийти к врачу один раз</li>
+        <li>Бригада SmartLab — официального партнёра INVITRO — приедет домой или в офис в Алматы и Астане</li>
+        <li>Выезд бесплатный при заказе от 10 000 ₸</li>
+        <li>Терапевт бесплатно расшифрует результаты и подскажет, к какому врачу идти дальше</li>
+      </ul>
+      <a class="btn wa" href="#cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+      <small>Рассмотрите, если звучит полезно.</small>
+    </section>
+
+    <details class="src" id="sources">
+      <summary>Источники</summary>
+      <ol>
+        <li id="s1">Материал подготовлен по статье Дмитрия Семирядова «Общий анализ крови: расшифровка и реальные нормы». <a href="https://dzen.ru/a/ZbOH59fLLT9ou9OU">dzen.ru</a></li>
+        <li id="s2">MSD Manual (Merck), профессиональная версия. Вторичный эритроцитоз; истинная полицитемия. Критерии ВОЗ 2016: гемоглобин &gt; 165 г/л у мужчин, &gt; 160 г/л у женщин.</li>
+        <li id="s3">Miller A., Green M., Robinson D. Simple rule for calculating normal erythrocyte sedimentation rate. BMJ, 1983.</li>
+        <li id="s4">MSD Manual (Merck), профессиональная версия. Базофильные нарушения; хронический миелолейкоз.</li>
+        <li id="s5">MSD Manual (Merck), профессиональная версия. Эозинофилия; лямблиоз.</li>
+        <li id="s6">CLSI EP28-A3c. Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory; MSD Manual — Normal Laboratory Values (типичные диапазоны показателей).</li>
+        <li id="s7">WHO. Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity, 2011.</li>
+        <li id="s8">Bailey S. et al. Clinical relevance of thrombocytosis in primary care. Br J Gen Pract, 2017.</li>
+      </ol>
+    </details>
+    <p class="disclaimer">Материал носит информационный характер и не заменяет консультацию врача. Есть противопоказания, необходима консультация специалиста.</p>
+  </div>
+</main>
+
+<!-- Плавающая кнопка: после первого экрана, прячется у блока CTA -->
+<div class="floating" id="floating">
+  <a class="btn wa" href="#cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Подобрать анализы</a>
+</div>
+
+<!-- Шторка источника -->
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Источник</h2>
+    <button class="sheet-x" id="sheetX" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<script>
+  // ===== НАСТРОЙКИ ЛИД-МАГНИТА — всё, что меняется от темы к теме, только здесь =====
+  var WA_NUMBER = "77083444677";                          // линия SmartLab (InvitroGO 4677); пусто — кнопки ведут к #cta
+  var ARTICLE   = "Общий анализ крови: расшифровка и реальные нормы";          // название статьи в сообщении WhatsApp
+  var MSG_NONE  = "Хочу понять, какие анализы крови сдать.";   // если в чек-листе ничего не отмечено
+  var STORE_KEY = "sl_check_oak-realnye-normy";                 // свой ключ на каждый лид-магнит
+  var MSG_HAVE  = "Уже сдавал(а): ";                       // начало списка отметок; чек-лист из документов — "К приёму уже есть: "
+  var MSG_AFTER = "Хочу понять, что ещё проверить.";    // фраза после списка отметок
+  // =====================================================================================
+
+  var TITLE = "Здравствуйте! Прочитал(а) статью «" + ARTICLE + "». ";
+  var boxes = [].slice.call(document.querySelectorAll("#checklist input"));
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Текст сообщения собирается из отметок чек-листа
+  function buildMessage(){
+    var done = boxes.filter(function(b){ return b.checked; }).map(function(b){ return b.getAttribute("data-msg"); });
+    if (done.length) return TITLE + MSG_HAVE + done.join(", ") + ". " + MSG_AFTER;
+    return TITLE + MSG_NONE;
+  }
+  function updateWa(){
+    var links = document.querySelectorAll("a.wa");
+    if (!WA_NUMBER) { [].forEach.call(links, function(a){ a.setAttribute("href", "#cta"); }); return; }
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage());
+    [].forEach.call(links, function(a){ a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+  }
+
+  // Отметки хранятся в браузере читателя
+  try {
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "[]") || []; } catch(e){ saved = []; }
+    boxes.forEach(function(b, i){
+      b.checked = !!saved[i];
+      b.addEventListener("change", function(){
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(boxes.map(function(x){ return x.checked; }))); } catch(e){}
+        updateWa();
+      });
+    });
+  } catch(e){}
+  updateWa();
+
+  // ===== Индикатор главы, прогресс чтения, плавающая кнопка =====
+  var hero = document.getElementById("hero"), chapbar = document.getElementById("chapbar"),
+      chapBtn = document.getElementById("chapBtn"), chapMenu = document.getElementById("chapMenu"),
+      chapN = document.getElementById("chapN"), chapT = document.getElementById("chapT"),
+      chapProg = document.getElementById("chapProg"), floating = document.getElementById("floating"),
+      cta = document.getElementById("cta");
+  // главы берутся из h2[data-part], название — из data-chap; число глав любое
+  var parts = [].slice.call(document.querySelectorAll("h2[data-part]"));
+  var titles = parts.map(function(p){ return p.getAttribute("data-chap") || p.textContent; });
+  var current = -1, ticking = false;
+
+  function setMenu(open){
+    chapBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    chapMenu.hidden = !open;
+  }
+  function update(){
+    ticking = false;
+    var doc = document.documentElement, y = window.pageYOffset || doc.scrollTop, vh = window.innerHeight;
+    var pastHero = hero.getBoundingClientRect().bottom < 0;
+    chapbar.classList.toggle("show", pastHero);
+    if (!pastHero) setMenu(false);
+
+    var idx = 0;
+    parts.forEach(function(p, i){ if (p.getBoundingClientRect().top < 120) idx = i; });
+    if (idx !== current){
+      current = idx;
+      chapN.textContent = "Часть " + (idx + 1) + " из " + parts.length;
+      chapT.textContent = titles[idx];
+      [].forEach.call(chapMenu.querySelectorAll("a"), function(a){ a.setAttribute("aria-current", a.getAttribute("data-i") == idx ? "true" : "false"); });
+    }
+    var max = doc.scrollHeight - vh;
+    chapProg.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+
+    var r = cta.getBoundingClientRect();
+    var ctaVisible = r.top < vh && r.bottom > 0;
+    var clEl = document.getElementById("checklist") || document.getElementById("price");
+    var cl = clEl ? clEl.getBoundingClientRect() : {top: 1e9, bottom: -1e9};
+    var chkVisible = cl.top < vh && cl.bottom + 160 > 0;
+    floating.classList.toggle("show", pastHero && !ctaVisible && !chkVisible && r.top > 0);
+  }
+  window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener("resize", update);
+  update();
+
+  chapBtn.addEventListener("click", function(){ setMenu(chapMenu.hidden); });
+  chapMenu.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", function(e){ if (!chapMenu.hidden && !chapbar.contains(e.target)) setMenu(false); });
+
+  // ===== Сноски: шторка снизу, читатель остаётся на месте =====
+  var sheet = document.getElementById("sheet"), sheetBg = document.getElementById("sheetBg"),
+      sheetBody = document.getElementById("sheetBody"), sheetTitle = document.getElementById("sheetTitle"),
+      sheetX = document.getElementById("sheetX"), lastFocus = null, closeTimer = null;
+
+  function openSheet(n, from){
+    var li = document.getElementById("s" + n);
+    if (!li) return;
+    clearTimeout(closeTimer);
+    sheetTitle.textContent = "Источник " + n;
+    sheetBody.innerHTML = li.innerHTML;
+    [].forEach.call(sheetBody.querySelectorAll("a"), function(a){ a.target = "_blank"; a.rel = "noopener"; });
+    lastFocus = from;
+    sheet.hidden = false; sheetBg.hidden = false;
+    void sheet.offsetWidth; // запуск перехода
+    document.documentElement.classList.add("sheet-open");
+    sheetX.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    if (sheet.hidden) return;
+    document.documentElement.classList.remove("sheet-open");
+    closeTimer = setTimeout(function(){ sheet.hidden = true; sheetBg.hidden = true; }, reduceMotion ? 0 : 280);
+    if (lastFocus) lastFocus.focus({preventScroll:true});
+  }
+  document.addEventListener("click", function(e){
+    var fn = e.target.closest && e.target.closest("a.fn");
+    if (fn){ e.preventDefault(); openSheet(fn.getAttribute("data-src"), fn); }
+  });
+  sheetX.addEventListener("click", closeSheet);
+  sheetBg.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ if (!sheet.hidden) closeSheet(); else setMenu(false); }
+    if (e.key === "Tab" && !sheet.hidden){ // фокус не уходит из шторки
+      var f = [].slice.call(sheet.querySelectorAll("button, a[href]"));
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+</script>
+
