@@ -1,0 +1,740 @@
+<!--
+  Лид-магнит SmartLab «Как по одной биохимии понять, что с почками, печенью, холестерином и железом» (27.11.2026).
+  По заметке Д. Семирядова «Ставим диагноз за 20 секунд» (Дзен ZzsztVksHlJDVuy1) — его 8 показателей, цифры заменены
+  доказательными (KDIGO, ACG, EULAR, ESC, ВОЗ, EASL). Факты — база-анализов/биохимия.md. Палитра «петроль». Без doctype/head/body.
+-->
+<title>Биохимия крови: почки, печень, холестерин, железо</title>
+<meta name="description" content="Восемь показателей биохимии крови: что значат, какие цифры нормальные и когда идти к врачу.">
+<!-- Одно семейство: Nunito Sans (есть cyrillic/cyrillic-ext), переменные оси opsz и wght -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..700;1,6..12,400..600&display=swap" rel="stylesheet">
+<style>
+  /* ===== Токены: версия C «Мягкий премиум», палитра «Оливка-хаки» ===== */
+  :root{
+    --bg:#EEF4F6;
+    --surface:#FBFDFE;
+    --hero:#CFE2E8;
+    --ink:#122129;
+    --ink-soft:#2A3D47;
+    --muted:#56707C;
+    --plum:#1C5A73;
+    --on-plum:#FFFFFF;
+    --plum-deep:#15465A;
+    --cta-ink:#EDF5F8; --cta-soft:#BFD5DE; --cta-btn:#D9EAF0;
+    --line:#DCE8ED;
+    --sage-soft:#F1ECDC; --sage-ink:#6B5520;
+    --rose-soft:#FBE6DC; --rose-ink:#8C3B1F;
+    --bubble:#E3EEF2;
+    --mark:#F7E3A8;
+    --dust:#9DB5BF;
+    --il-halo:#E3EEF2; --il-rose:#C25B5B; --il-blue:#D9EEF5; --il-sage:#E3B05A; --il-line:#1C5A73;
+    --shadow-plum:rgba(21,70,90,.22);
+    --scrim:rgba(20,20,30,.40);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0F171B; --surface:#162127; --hero:#213139;
+      --ink:#E6F0F4; --ink-soft:#C8D8DF; --muted:#93AAB4;
+      --plum:#8FC6DC; --on-plum:#06222E; --plum-deep:#1A2A32;
+      --cta-ink:#E6F0F4; --cta-soft:#C8D8DF; --cta-btn:#8FC6DC;
+      --line:#28373F;
+      --sage-soft:#2A2516; --sage-ink:#E3CD95;
+      --rose-soft:#3A2218; --rose-ink:#F2B9A0;
+      --bubble:#1F2D34; --mark:#4A4022; --dust:#5F7884;
+      --il-halo:#213139; --il-rose:#B05050; --il-blue:#5F8494; --il-sage:#C99A4A; --il-line:#E6F0F4;
+      --shadow-plum:rgba(0,0,0,.45);
+      --scrim:rgba(0,0,0,.55);
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+      --bg:#0F171B; --surface:#162127; --hero:#213139;
+      --ink:#E6F0F4; --ink-soft:#C8D8DF; --muted:#93AAB4;
+      --plum:#8FC6DC; --on-plum:#06222E; --plum-deep:#1A2A32;
+      --cta-ink:#E6F0F4; --cta-soft:#C8D8DF; --cta-btn:#8FC6DC;
+      --line:#28373F;
+      --sage-soft:#2A2516; --sage-ink:#E3CD95;
+      --rose-soft:#3A2218; --rose-ink:#F2B9A0;
+      --bubble:#1F2D34; --mark:#4A4022; --dust:#5F7884;
+      --il-halo:#213139; --il-rose:#B05050; --il-blue:#5F8494; --il-sage:#C99A4A; --il-line:#E6F0F4;
+      --shadow-plum:rgba(0,0,0,.45);
+      --scrim:rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+
+  /* ===== База ===== */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-optical-sizing:auto;
+    font-size:19px;line-height:1.7;font-weight:400}
+  @media (max-width:420px){ body{font-size:18px} }
+  .col{max-width:33em;margin:0 auto;padding:0 20px}
+  p{margin:0 0 .85em;text-wrap:pretty}
+  h1,h2,h3,h4{text-wrap:balance;color:var(--ink)}
+  a{color:var(--plum);text-underline-offset:3px;text-decoration-thickness:1px}
+  :focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:6px}
+  mark{color:inherit;background:linear-gradient(to top,var(--mark) 0 64%,transparent 64%);
+    padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ===== Первый экран ===== */
+  .hero{background:var(--hero);border-radius:0 0 40px 40px;padding:0 0 64px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:4px}
+  .logo{display:flex;flex-direction:column;line-height:1.15}
+  .logo b{font-size:19px;font-weight:700;color:var(--plum);letter-spacing:-.01em}
+  .logo span{font-size:14px;color:var(--ink-soft)}
+  .city{font-size:14px;color:var(--ink-soft);text-align:right}
+  .hero-grid{display:grid;gap:4px}
+  .gland-wrap{width:min(76vw,300px);margin:6px 0 0 -10px}
+  .gland-wrap svg{display:block;width:100%;height:auto}
+  h1{font-size:clamp(31px,8.2vw,46px);line-height:1.13;font-weight:600;letter-spacing:-.015em;margin:4px 0 16px}
+  .sub{font-size:1.02em;line-height:1.55;color:var(--ink-soft);margin:0 0 20px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--ink-soft);margin-bottom:22px}
+  .meta span{display:inline-flex;align-items:center;gap:7px}
+  .meta svg{width:16px;height:16px}
+
+  /* Медицинская проверка — место под карточку врача */
+  .review{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.55);border-radius:18px;padding:14px 16px;max-width:30em}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .review{background:rgba(255,255,255,.06)} }
+  :root[data-theme="dark"] .review{background:rgba(255,255,255,.06)}
+  .review .ph{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px dashed var(--plum);display:grid;place-items:center;color:var(--plum);opacity:.85}
+  .review .ph svg{width:22px;height:22px}
+  .review p{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink-soft)}
+  .review p b{display:block;font-weight:650;color:var(--ink);margin-bottom:2px}
+
+  /* Иллюстрация: одно «дыхание» при загрузке */
+  .gland{transform-origin:160px 132px;animation:breathe 3.4s cubic-bezier(.4,0,.2,1) 1 both}
+  @keyframes breathe{0%{transform:scale(.93);opacity:0}30%{opacity:1}58%{transform:scale(1.035)}100%{transform:scale(1)}}
+
+  /* ===== «Коротко» — белый лист, заходящий на мальву ===== */
+  .brief{background:var(--surface);border-radius:28px;padding:24px 22px 18px;margin:-40px -4px 36px;position:relative;box-shadow:0 18px 40px -28px var(--shadow-plum)}
+  .brief h2{font-size:21px;font-weight:600;margin:0 0 12px;line-height:1.3}
+  .brief ul{list-style:none;margin:0;padding:0}
+  .brief li{position:relative;padding:0 0 0 26px;margin:0 0 14px;line-height:1.6;text-wrap:pretty}
+  .brief li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50% 50% 50% 0;background:var(--il-sage);transform:rotate(-45deg)}
+
+  /* ===== Текст статьи ===== */
+  .lead{font-size:1.28em;line-height:1.42;font-weight:400;color:var(--plum);margin:8px 0 26px;letter-spacing:-.005em}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .lead{color:var(--ink)} }
+  :root[data-theme="dark"] .lead{color:var(--ink)}
+  .soft-q{font-style:italic;color:var(--ink-soft)}
+  h2{font-size:clamp(25px,6.2vw,32px);line-height:1.2;font-weight:600;letter-spacing:-.01em;margin:72px 0 18px;scroll-margin-top:76px}
+  h3{font-size:1.12em;line-height:1.3;font-weight:650;margin:42px 0 12px;scroll-margin-top:76px}
+  h4{font-size:1em;line-height:1.4;font-weight:650;margin:26px 0 6px}
+
+  /* Оглавление */
+  .toc{margin:34px 0 30px;padding:22px 0 6px;border-top:1px solid var(--line)}
+  .toc h2{font-size:18px;font-weight:600;margin:0 0 10px;color:var(--muted);letter-spacing:0}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{margin:0}
+  .toc a{display:block;padding:10px 0 12px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);line-height:1.45}
+  .toc a small{display:block;font-size:14px;color:var(--muted);margin-bottom:2px}
+
+  /* Сноски: маленькая пилюля, зона нажатия 36×34 */
+  .fn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:19px;padding:0 5px;margin:0 1px 0 3px;
+    border-radius:8px;background:var(--bubble);color:var(--plum);font-size:12.5px;font-weight:700;line-height:1;text-decoration:none;
+    vertical-align:.32em;font-variant-numeric:tabular-nums;cursor:pointer}
+  .fn::after{content:"";position:absolute;inset:-8px -8px -7px -8px}
+  .fn:hover{background:var(--line)}
+
+  /* Плашки: только два вида */
+  .note{border-radius:20px;padding:18px 20px 6px;margin:26px 0;font-size:.95em}
+  .note-h{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;margin-bottom:8px}
+  .note-h svg{width:20px;height:20px;flex:none}
+  .note p{margin-bottom:.7em}
+  .note strong{font-weight:650}
+  .note-important{background:var(--sage-soft)}
+  .note-important .note-h{color:var(--sage-ink)}
+  .note-caution{background:var(--rose-soft)}
+  .note-caution .note-h{color:var(--rose-ink)}
+
+  /* Цитаты из комментариев — пузырь, как в Instagram-обсуждении */
+  .voice{margin:30px 0 34px}
+  .voice blockquote{margin:0;background:var(--bubble);border-radius:24px 24px 24px 6px;padding:18px 20px 6px;font-size:.95em;line-height:1.62}
+  .voice blockquote p{margin-bottom:.7em}
+  .voice figcaption{display:flex;align-items:center;gap:12px;margin:12px 0 0 2px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+  .voice figcaption b{display:block;color:var(--ink);font-weight:650;font-size:15.5px}
+  .ava{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--sage-soft);color:var(--sage-ink);font-weight:700;font-size:16px}
+
+  /* Панели с цифрами */
+  .panel{background:var(--surface);border-radius:24px;padding:22px 20px;margin:28px 0}
+  .stat-num{font-size:58px;line-height:1;font-weight:300;color:var(--plum);letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;margin-bottom:14px}
+  .stat-num span{font-size:.6em;vertical-align:.22em;margin-right:.08em}
+  .dots{display:grid;gap:8px;margin:0 0 16px}
+  .dots .row{display:grid;grid-template-columns:7.2em 1fr;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+  .dots i{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--plum);margin-right:5px;opacity:.9}
+  .dots .row:first-child i{background:var(--dust)}
+  .panel figcaption p, .panel > p{font-size:.92em;line-height:1.6}
+  .panel figcaption p:last-child{margin-bottom:0}
+
+  .methods{list-style:none;padding:6px 20px;margin:22px 0 26px;background:var(--surface);border-radius:24px}
+  .methods li{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .methods li:last-child{border-bottom:0}
+  .methods svg{width:34px;height:34px;color:var(--plum);margin-top:2px}
+  .methods b{display:block;font-weight:650;font-size:1em;line-height:1.3;margin-bottom:2px}
+  .methods p{margin:0;font-size:.9em;line-height:1.55;color:var(--ink)}
+
+  .chart-t{font-weight:650;font-size:16px;line-height:1.4;margin:0 0 14px}
+  .bar{margin:12px 0 4px}
+  .bar .lbl{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+  .bar .lbl b{font-weight:650;font-variant-numeric:tabular-nums}
+  .track{height:14px;border-radius:7px;background:var(--bg);overflow:hidden}
+  .fill{height:100%;border-radius:7px}
+
+  /* ===== Пять шагов — единственная нумерация ===== */
+  .steps{list-style:none;margin:30px 0 0;padding:0}
+  .step{position:relative;display:grid;grid-template-columns:42px 1fr;gap:16px;padding-bottom:30px}
+  .step:not(:last-child)::before{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:1.5px;background:var(--line)}
+  .step-n{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--plum);color:var(--plum);display:grid;place-items:center;
+    font-weight:600;font-size:18px;font-variant-numeric:lining-nums tabular-nums;background:var(--bg)}
+  .step h3{margin:6px 0 10px}
+  .step-b{min-width:0}
+  .step-b > p:last-child{margin-bottom:0}
+  .plain{margin:0;padding-left:1.1em}
+  .plain li{margin:0 0 .5em;padding-left:.2em}
+  .plain li::marker{color:var(--plum)}
+
+  /* Чек-лист */
+  .check{list-style:none;margin:10px 0 16px;padding:4px 16px;background:var(--surface);border-radius:20px}
+  .check li{border-bottom:1px solid var(--line)}
+  .check li:last-child{border-bottom:0}
+  .check label{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;padding:8px 0;cursor:pointer;line-height:1.4;font-size:.95em}
+  .check input{position:absolute;opacity:0;width:24px;height:24px;margin:0;left:0}
+  .box{flex:none;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--muted);display:grid;place-items:center;color:transparent;background:var(--surface);transition:background .15s,border-color .15s}
+  .box svg{width:15px;height:15px}
+  .check input:checked + .box{background:var(--plum);border-color:var(--plum);color:var(--on-plum)}
+  .check input:focus-visible + .box{outline:3px solid var(--plum);outline-offset:3px}
+
+  /* Кнопки */
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 20px;border-radius:16px;
+    background:var(--plum);color:var(--on-plum);font:inherit;font-size:17px;font-weight:650;line-height:1.2;text-decoration:none;text-align:center;border:0;cursor:pointer}
+  .btn svg{width:22px;height:22px;flex:none}
+  .btn:hover{filter:brightness(1.08)}
+  .step .btn{margin:0 0 18px}
+
+  /* Финал */
+  .final{font-size:1.2em;line-height:1.5;font-weight:500;margin:56px 0 22px;padding-top:30px;border-top:1px solid var(--line)}
+  .final p{margin-bottom:.5em}
+  .sign{color:var(--muted);margin-bottom:36px}
+
+  /* CTA */
+  .cta{background:var(--plum-deep);color:var(--cta-ink);border-radius:32px;padding:30px 22px 24px;margin:20px -4px 40px;scroll-margin-top:70px}
+  .cta h2{color:var(--cta-ink);font-size:clamp(23px,5.8vw,28px);margin:0 0 14px}
+  .cta p{font-size:.95em}
+  .cta ul{list-style:none;margin:0 0 22px;padding:0;font-size:.95em}
+  .cta li{position:relative;padding-left:24px;margin:0 0 10px;line-height:1.55}
+  .cta li::before{content:"";position:absolute;left:3px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--il-sage)}
+  .cta .btn{background:var(--cta-btn);color:var(--plum-deep)}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cta .btn{color:var(--on-plum)} }
+  :root[data-theme="dark"] .cta .btn{color:var(--on-plum)}
+  .cta small{display:block;margin-top:14px;font-size:14.5px;color:var(--cta-soft);text-align:center}
+  .cta :focus-visible{outline-color:var(--cta-ink)}
+
+  /* Источники и дисклеймер */
+  details.src{margin:10px 0 0;border-top:1px solid var(--line);padding-top:6px}
+  details.src summary{cursor:pointer;font-weight:650;min-height:48px;display:flex;align-items:center;list-style:none}
+  details.src summary::-webkit-details-marker{display:none}
+  details.src summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--plum);border-bottom:2px solid var(--plum);transform:rotate(45deg);margin-left:12px;margin-top:-4px;transition:transform .2s}
+  details.src[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+  details.src ol{padding-left:1.4em;margin:6px 0 0;font-size:15.5px;line-height:1.55;color:var(--ink-soft)}
+  details.src li{margin:0 0 12px;word-break:break-word;scroll-margin-top:80px}
+  details.src li::marker{color:var(--muted);font-variant-numeric:tabular-nums}
+  .disclaimer{font-size:14.5px;line-height:1.55;color:var(--muted);margin:22px 0 0}
+  main{padding-bottom:130px}
+
+  /* ===== Индикатор главы ===== */
+  .chapbar{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px);background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+    transform:translateY(-100%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
+  .chapbar.show{transform:none;visibility:visible;transition:transform .28s ease}
+  .chap-btn{display:flex;align-items:center;gap:12px;width:100%;max-width:33em;margin:0 auto;min-height:56px;padding:8px 20px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+  .chap-txt{flex:1;min-width:0;display:flex;align-items:baseline;gap:12px;line-height:1.25}
+  .chap-n{flex:none;font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chap-t{font-size:15.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chap-btn svg{width:18px;height:18px;flex:none;color:var(--plum);transition:transform .2s}
+  .chap-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+  .chap-progress{height:2px;background:var(--line)}
+  .chap-progress i{display:block;height:100%;background:var(--plum);transform-origin:0 50%;transform:scaleX(0)}
+  .chap-menu{max-width:33em;margin:0 auto;padding:4px 20px 14px}
+  .chap-menu a{display:block;padding:11px 0;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);line-height:1.35}
+  .chap-menu a small{display:block;font-size:13.5px;color:var(--muted)}
+  .chap-menu a[aria-current="true"]{color:var(--plum);font-weight:650}
+
+  /* ===== Плавающая кнопка ===== */
+  .floating{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+    transform:translateY(120%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
+  .floating.show{transform:none;visibility:visible;transition:transform .28s ease}
+  .floating .btn{max-width:520px;margin:0 auto;white-space:nowrap;box-shadow:0 14px 30px -12px var(--shadow-plum)}
+
+  /* ===== Шторка источника ===== */
+  .sheet-bg{position:fixed;inset:0;z-index:40;background:var(--scrim);opacity:0;transition:opacity .25s}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:640px;margin:0 auto;background:var(--surface);color:var(--ink);
+    border-radius:28px 28px 0 0;padding:10px 22px calc(26px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto;overscroll-behavior:contain;
+    box-shadow:0 -20px 50px -20px var(--shadow-plum);transform:translateY(105%);transition:transform .28s cubic-bezier(.3,.7,.3,1)}
+  .sheet-open .sheet-bg{opacity:1}
+  .sheet-open .sheet{transform:none}
+  .sheet-grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 6px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .sheet-head h2{margin:0;font-size:17px;font-weight:650;color:var(--muted)}
+  .sheet-x{width:48px;height:48px;margin-right:-12px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+  .sheet-x svg{width:22px;height:22px}
+  .sheet-body{font-size:17px;line-height:1.6;margin-top:4px;word-break:break-word}
+  .sheet-body a{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+
+  /* Таблица значений (только для лид-магнита ОАК) */
+  .vals{background:var(--surface);border-radius:24px;padding:18px 20px 6px;margin:26px 0}
+  .vals h4{margin:0 0 4px;font-size:15px;color:var(--muted);font-weight:650}
+  .vals dl{margin:0}
+  .vals .r{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--line)}
+  .vals .r:first-child{border-top:0}
+  .vals dt{font-weight:600;line-height:1.35}
+  .vals dt small{display:block;font-weight:400;color:var(--muted);font-size:13.5px}
+  .vals dd{margin:0;text-align:right;font-variant-numeric:lining-nums tabular-nums;color:var(--plum);font-weight:650;line-height:1.45;min-width:0}
+  .vals dd span{display:block;white-space:nowrap}
+  /* Две колонки сравнения */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 26px}
+  .vs > div{background:var(--surface);border-radius:20px;padding:16px 15px 8px}
+  .vs h4{margin:0 0 4px;font-size:16px}
+  .vs .up{display:block;font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+  .vs p{font-size:.86em;line-height:1.5;margin:2px 0 .4em}
+  .vs > div{min-width:0}
+  /* Кнопки-показатели в «Коротко» */
+  .find-h{font-size:15px;font-weight:650;color:var(--muted);margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .chips a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;background:var(--bubble);color:var(--ink);
+    text-decoration:none;font-size:15px;font-weight:600;line-height:1.2}
+  .chips a:hover{background:var(--line)}
+  /* Карточка показателя: название, оптимум, что значит выше/ниже */
+  .ind{background:var(--surface);border-radius:24px;padding:18px 18px 8px;margin:18px 0;scroll-margin-top:76px}
+  .ind header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;margin-bottom:10px}
+  .ind h3{margin:0;font-size:1.08em}
+  .ind .plain{margin:0 0 10px}
+  .ind .plain li{margin-bottom:.25em;font-size:.95em}
+  .opt{margin:0;font-size:14.5px;line-height:1.4;font-weight:650;color:var(--plum);font-variant-numeric:lining-nums tabular-nums}
+  .opt span{display:block}
+  .dir{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .dir p{margin:0;font-size:.93em;line-height:1.6;min-width:0}
+  .arr{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;margin-top:1px}
+  .arr.up{background:var(--rose-soft);color:var(--rose-ink)}
+  .arr.dn{background:var(--sage-soft);color:var(--sage-ink)}
+  .ind-note{font-size:.9em;line-height:1.6;color:var(--ink-soft);margin:0 0 .7em}
+  .dir + .ind-note{margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+  details.more{margin:26px 0}
+  details.more summary{font-size:1em}
+  .cheat{margin-top:48px;scroll-margin-top:76px}
+  .cheat h4{font-size:17px;color:var(--ink)}
+  /* Цена */
+  .price{scroll-margin-top:76px;padding-bottom:20px}
+  .price h4{font-size:17px;color:var(--ink);margin-bottom:8px}
+  .price p{font-size:.92em;line-height:1.6}
+  .price .total dt,.price .total dd{font-weight:700;font-size:1.08em}
+  .price .total{border-top:1.5px solid var(--ink-soft)}
+  .price-warn{background:var(--rose-soft);color:var(--ink);border-radius:16px;padding:12px 14px;margin:14px 0 12px}
+  .price-warn b{color:var(--rose-ink)}
+  .price .btn{margin:16px 0 12px}
+  .price .old{color:var(--muted);font-weight:400;font-size:.85em;margin-right:6px}
+  .save{display:inline-block;background:var(--sage-soft);color:var(--sage-ink);font-weight:700;font-size:.92em;border-radius:999px;padding:6px 14px;margin:6px 0 4px}
+  .ind .plain.cols{columns:2;column-gap:18px;padding-left:1em}
+  .ind .plain.cols li{break-inside:avoid;font-size:.9em;line-height:1.45;margin-bottom:.45em}
+  .combo{margin:4px 0 6px}
+  .combo > div{display:grid;grid-template-columns:7.4em 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+  .combo dt{display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:650;line-height:1.3;color:var(--ink-soft);font-variant-numeric:lining-nums}
+  .combo dt b{color:var(--plum)}
+  .combo dd{margin:0;font-size:.9em;line-height:1.5}
+  .combo .alert dd{color:var(--rose-ink);font-weight:650}
+  .pack2{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+  .cmp{margin:6px 0 10px;font-size:.9em}
+  .cmp > div{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+  .cmp > div > span{min-width:0;line-height:1.4}
+  .cmp [role=rowheader]{font-weight:650;color:var(--ink-soft);font-size:.92em}
+  .cmp .cmp-h{border-top:0;padding-top:2px}
+  .cmp .cmp-h span{font-size:13px;font-weight:700;line-height:1.3;color:var(--muted)}
+  .cmp b{color:var(--plum);font-size:1.15em}
+  .ind .vals.inner{background:none;padding:0;margin:6px 0 10px}
+  .vals dt{flex:1 1 auto;min-width:0}
+  .vals dd{flex:none}
+  .price-src{font-size:13.5px!important;color:var(--muted);margin:0}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .gland{animation:none}
+    .chapbar,.floating,.sheet,.sheet-bg,.box,.chap-btn svg,details.src summary::after{transition:none!important}
+  }
+</style>
+
+<!-- Спрайт иконок -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- Индикатор главы: появляется после первого экрана -->
+<div class="chapbar" id="chapbar">
+  <button class="chap-btn" id="chapBtn" type="button" aria-expanded="false" aria-controls="chapMenu">
+    <span class="chap-txt"><span class="chap-n" id="chapN">Часть 1 из 4</span><span class="chap-t" id="chapT">Почки</span></span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <nav class="chap-menu" id="chapMenu" hidden aria-label="Главы статьи">
+    <a href="#part1" data-i="0"><small>Часть 1 из 4</small>Почки: креатинин и мочевина</a>
+    <a href="#part2" data-i="1"><small>Часть 2 из 4</small>Печень и желчь</a>
+    <a href="#part3" data-i="2"><small>Часть 3 из 4</small>Обмен: белок, мочевая кислота, холестерин</a>
+    <a href="#part4" data-i="3"><small>Часть 4 из 4</small>Железо и гомоцистеин</a>
+    <a href="#price"><small>В конце</small>Сколько стоит сдать</a>
+  </nav>
+  <div class="chap-progress" aria-hidden="true"><i id="chapProg"></i></div>
+</div>
+
+<header class="hero" id="hero">
+  <div class="col">
+    <div class="top">
+      <div class="logo"><b>SmartLab</b><span>анализы на дому</span></div>
+      <div class="city">Алматы и Астана</div>
+    </div>
+
+    <div class="hero-grid">
+      <!-- Иллюстрация: две пробирки с кровью и сывороткой -->
+      <div class="gland-wrap">
+        <svg viewBox="0 0 320 250" role="img" aria-label="Две пробирки с кровью">
+          <circle cx="160" cy="128" r="112" style="fill:var(--il-halo)"/>
+          <g class="gland">
+            <g transform="rotate(-12 130 130)">
+              <path d="M108 40 h44 v138 a22 22 0 0 1 -44 0 Z" style="fill:var(--il-blue)"/>
+              <path d="M108 118 h44 v60 a22 22 0 0 1 -44 0 Z" style="fill:var(--il-rose)"/>
+              <path d="M108 100 h44 v18 h-44 Z" style="fill:var(--il-sage)" opacity=".55"/>
+              <rect x="102" y="30" width="56" height="16" rx="5" style="fill:var(--il-sage)"/>
+            </g>
+            <g transform="rotate(10 210 140)">
+              <path d="M188 70 h36 v112 a18 18 0 0 1 -36 0 Z" style="fill:var(--il-blue)"/>
+              <path d="M188 138 h36 v44 a18 18 0 0 1 -36 0 Z" style="fill:var(--il-rose)"/>
+              <rect x="183" y="61" width="46" height="14" rx="5" style="fill:var(--il-rose)"/>
+            </g>
+          </g>
+          <circle cx="262" cy="58" r="6" style="fill:var(--il-sage)" opacity=".8"/>
+          <circle cx="56" cy="214" r="4" style="fill:var(--il-rose)"/>
+        </svg>
+      </div>
+
+      <div class="hero-text">
+        <h1>Как по одной биохимии понять, что с почками, печенью, холестерином и железом</h1>
+        <p class="sub">Восемь показателей, которые есть почти в любой биохимии крови: что они значат, какие цифры нормальные и когда идти к врачу</p>
+        <div class="meta">
+          <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.6V8l2.3 1.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>6 минут чтения</span>
+          <span>Команда SmartLab</span>
+        </div>
+        <div class="review">
+          <div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <p><b>Текст проходит проверку у врача SmartLab.</b>После проверки здесь появятся имя и специальность врача.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="col">
+
+    <section class="brief" aria-labelledby="brief-h">
+      <h2 id="brief-h">Коротко, если нет 6 минут</h2>
+      <ul>
+        <li>Креатинин и мочевина — про почки; АЛТ, АСТ, билирубин и щелочная фосфатаза — про печень и отток желчи.</li>
+        <li>Мочевая кислота — про подагру, холестерин — про сосуды, ферритин — про запасы железа.</li>
+        <li>Это базовая расшифровка: перечислены частые причины, но далеко не все. Выводы и назначения делает врач.</li>
+      </ul>
+      <p class="find-h">Ищете свой показатель? Нажмите на него:</p>
+      <nav class="chips" aria-label="Показатели">
+        <a href="#i-cr">Креатинин</a><a href="#i-ur">Мочевина</a><a href="#i-alt">АЛТ и АСТ</a><a href="#i-bil">Билирубин</a><a href="#i-alp">Щелочная фосфатаза</a><a href="#i-ua">Мочевая кислота</a><a href="#i-tp">Общий белок</a><a href="#i-ch">Холестерин</a><a href="#i-fer">Ферритин</a><a href="#i-hcy">Гомоцистеин</a>
+      </nav>
+    </section>
+
+    <p class="lead">Биохимия крови — один из самых доступных анализов. По нескольким цифрам можно заподозрить проблемы с почками, печенью, обменом веществ и запасами железа.</p>
+    <p>Ниже — самая базовая интерпретация: наиболее частые причины изменений, но далеко не все. Цифры — пороги из международных рекомендаций; референс на бланке вашей лаборатории может немного отличаться. <mark>Оценить анализы можно самостоятельно, но назначения делает только врач</mark> — задача статьи в том, чтобы вы пришли к нему грамотным пациентом.</p>
+
+    <nav class="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h">В статье</h2>
+      <ol>
+        <li><a href="#part1"><small>Часть 1</small>Почки: креатинин и мочевина</a></li>
+        <li><a href="#part2"><small>Часть 2</small>Печень и желчь: АЛТ, АСТ, билирубин, щелочная фосфатаза</a></li>
+        <li><a href="#part3"><small>Часть 3</small>Обмен веществ: белок, мочевая кислота, холестерин</a></li>
+        <li><a href="#part4"><small>Часть 4</small>Железо и гомоцистеин</a></li>
+        <li><a href="#price"><small>В конце</small>Сколько стоит сдать</a></li>
+      </ol>
+    </nav>
+
+    <!-- ===== Часть 1 ===== -->
+    <h2 id="part1" data-part="0" data-chap="Почки">Почки: креатинин и мочевина</h2>
+
+    <article class="ind" id="i-cr">
+      <header><h3>Креатинин</h3><p class="opt"><span>обычно муж. 62–106</span><span>жен. 44–80 мкмоль/л</span></p></header>
+      <p class="ind-note">Зависит от мышечной массы: у спортсменов выше, у худых и пожилых ниже. Поэтому по креатинину считают <b>СКФ</b> — скорость, с которой почки очищают кровь. Её часто пишут прямо на бланке.</p>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Возможны проблемы с почками. СКФ ниже 60 больше трёх месяцев — хроническая болезнь почек<a class="fn" href="#s1" data-src="1" aria-label="Источник 1">1</a>. Временно креатинин растёт от обезвоживания, большого количества мяса, тяжёлых тренировок.</p></div>
+    </article>
+
+    <article class="ind" id="i-ur">
+      <header><h3>Мочевина</h3><p class="opt"><span>обычно 2,5–7,8 ммоль/л</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Проблемы с почками, обезвоживание, много белка в питании, кровотечение из желудка или кишечника.</p></div>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b>Мало белка в питании, тяжёлые болезни печени, беременность.</p></div>
+    </article>
+
+    <!-- ===== Часть 2 ===== -->
+    <h2 id="part2" data-part="1" data-chap="Печень и желчь">Печень и желчь</h2>
+
+    <article class="ind" id="i-alt">
+      <header><h3>АЛТ и АСТ</h3><p class="opt"><span>АЛТ: муж. до 33</span><span>жен. до 25 Ед/л</span></p></header>
+      <p class="ind-note">Американская коллегия гастроэнтерологов считает здоровой нормой АЛТ до 29–33 у мужчин и до 19–25 у женщин — строже, чем пишут многие лаборатории (до 40)<a class="fn" href="#s2" data-src="2" aria-label="Источник 2">2</a>. АСТ обычно до 35–40.</p>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Повышены оба — чаще проблемы с печенью: жировая болезнь, алкоголь, гепатиты, лекарства. Изолированно повышен АСТ — бывает при повреждении мышц и тяжёлых тренировках, болезнях сердца, гипо- и гипертиреозе.</p></div>
+    </article>
+
+    <article class="ind" id="i-bil">
+      <header><h3>Билирубин</h3><p class="opt"><span>общий обычно до 21 мкмоль/л</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Причину подскажут фракции. Растёт прямой — нарушен отток желчи или страдает печень. Растёт непрямой — чаще всего синдром Жильбера: безобидная особенность, которая есть примерно у 5–10% людей. Реже — ускоренный распад эритроцитов.</p></div>
+    </article>
+
+    <article class="ind" id="i-alp">
+      <header><h3>Щелочная фосфатаза</h3><p class="opt"><span>обычно 40–130 Ед/л</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Нарушение оттока желчи (тогда обычно растёт и ГГТ), болезни костей, беременность. У подростков выше нормы взрослых — это рост костей.</p></div>
+    </article>
+
+    <!-- ===== Часть 3 ===== -->
+    <h2 id="part3" data-part="2" data-chap="Обмен веществ">Обмен веществ: белок, мочевая кислота, холестерин</h2>
+
+    <article class="ind" id="i-ua">
+      <header><h3>Мочевая кислота</h3><p class="opt"><span>обычно муж. 200–420</span><span>жен. 140–340 мкмоль/л</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Повышает риск подагры и болезней суставов. Выше 360 мкмоль/л кристаллы начинают откладываться в суставах — поэтому при подагре цель лечения ниже 360<a class="fn" href="#s3" data-src="3" aria-label="Источник 3">3</a>. Причины: питание (мясо, субпродукты, алкоголь, сладкие напитки), лишний вес, почки, некоторые мочегонные.</p></div>
+    </article>
+
+    <article class="ind" id="i-tp">
+      <header><h3>Общий белок</h3><p class="opt"><span>обычно 64–83 г/л</span></p></header>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b>Плохое усвоение, мало белка в питании, проблемы с печенью или потери белка почками.</p></div>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Обезвоживание, хроническое воспаление. Редко — болезни крови (миелома): тогда врач назначит белковые фракции.</p></div>
+    </article>
+
+    <article class="ind" id="i-ch">
+      <header><h3>Холестерин общий</h3><p class="opt"><span>желательно &lt; 5,0 ммоль/л</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Риск инфаркта и инсульта. Причины — наследственность, жирная пища, лишний вес, гипотиреоз, болезни печени и застой желчи, диабет, болезни почек, менопауза, некоторые лекарства. Важнее общего холестерина — ЛПНП: его смотрят в липидном профиле<a class="fn" href="#s4" data-src="4" aria-label="Источник 4">4</a>.</p></div>
+    </article>
+
+    <!-- ===== Часть 4 ===== -->
+    <h2 id="part4" data-part="3" data-chap="Железо и гомоцистеин">Железо и гомоцистеин</h2>
+
+    <article class="ind" id="i-fer">
+      <header><h3>Ферритин — запасы железа</h3><p class="opt"><span>дефицит: &lt; 30 мкг/л</span></p></header>
+      <div class="dir"><span class="arr dn" aria-hidden="true">↓</span><p><b class="vh">Ниже: </b>Ниже 30 — дефицит железа очень вероятен, даже если гемоглобин в норме<a class="fn" href="#s5" data-src="5" aria-label="Источник 5">5</a>.</p></div>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Чаще всего воспаление, лишний вес и жировая болезнь печени. Стойко выше 200 у женщин и 300 у мужчин — повод проверить, нет ли избытка железа<a class="fn" href="#s6" data-src="6" aria-label="Источник 6">6</a>. Иногда высокий ферритин сопровождает онкологию — поэтому стойкое повышение без понятной причины разбирают с врачом.</p></div>
+    </article>
+
+    <article class="ind" id="i-hcy">
+      <header><h3>Гомоцистеин</h3><p class="opt"><span>обычно 5–15 мкмоль/л</span></p></header>
+      <div class="dir"><span class="arr up" aria-hidden="true">↑</span><p><b class="vh">Выше: </b>Связан с риском инсульта и инфаркта. Обычно растёт из-за нехватки B12, фолиевой кислоты или B6, а также при болезнях почек и гипотиреозе. Восполнение витаминов снижает гомоцистеин, но на риск инфаркта в исследованиях почти не повлияло; на инсульт — небольшой эффект<a class="fn" href="#s7" data-src="7" aria-label="Источник 7">7</a>.</p></div>
+    </article>
+
+    <aside class="note note-important">
+      <div class="note-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/></svg>Не забудьте общий анализ крови</div>
+      <p>Вместе с биохимией обязательно сдавайте общий анализ крови: он покажет анемию, признаки воспаления и инфекции, косвенно — дефицит железа и витаминов группы B.</p>
+    </aside>
+
+    <div class="final">
+      <p>Цифра за пределами нормы — не всегда болезнь.</p>
+      <p>А иногда — именно она. Поэтому с бланком — к врачу.</p>
+    </div>
+
+    <!-- ===== Цена (invitro.kz, Алматы, 27.11.2026) ===== -->
+    <section class="vals price" id="price" aria-labelledby="price-h">
+      <h4 id="price-h">Сколько стоит сдать</h4>
+      <p class="price-lead"><b>Все показатели из статьи</b>, кроме ферритина и гомоцистеина:</p>
+      <dl>
+        <div class="r"><dt>«Биохимия крови: базовый профиль»<small>№ ОБС154: креатинин, АЛТ, АСТ, билирубин, общий белок, холестерин, глюкоза</small></dt><dd><s class="old">12&nbsp;250&nbsp;₸</s> 10&nbsp;830&nbsp;₸</dd></div>
+        <div class="r"><dt>Мочевина, щелочная фосфатаза, мочевая кислота<small>№ 26, 36, 27 — по 1 750 ₸</small></dt><dd>5&nbsp;250&nbsp;₸</dd></div>
+        <div class="r"><dt>Взятие крови из вены</dt><dd>1&nbsp;450&nbsp;₸</dd></div>
+        <div class="r total"><dt>Итого</dt><dd><s class="old">18&nbsp;950&nbsp;₸</s> 17&nbsp;530&nbsp;₸</dd></div>
+      </dl>
+      <p class="save">−1&nbsp;420&nbsp;₸ и бесплатный выезд</p>
+      <p class="price-extra">Зачёркнуто — те же анализы по отдельности. <b>Можно добавить:</b> ферритин — 3&nbsp;050&nbsp;₸, гомоцистеин — 8&nbsp;100&nbsp;₸, общий анализ крови с лейкоформулой и СОЭ — 1&nbsp;950&nbsp;₸. Взятие крови одно на все анализы.</p>
+      <a class="btn wa" href="#cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Сдать с выездом на дом</a>
+      <p class="price-src">Цены INVITRO в Алматы по invitro.kz на 27.11.2026; в Астане могут отличаться.</p>
+    </section>
+
+    <aside class="note note-important">
+      <div class="note-h"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.2" r="1.1" fill="currentColor"/></svg>Важно</div>
+      <p>Статья для ознакомления и не заменяет врача. Если есть жалобы, обратитесь к врачу: он назначит обследование и поставит диагноз.</p>
+    </aside>
+
+    <p>Спасибо за чтение.</p>
+    <p class="sign">— Команда SmartLab</p>
+
+    <section class="cta" id="cta" aria-labelledby="cta-h">
+      <h2 id="cta-h">Когда будете готовы — вот как мы можем помочь</h2>
+      <p>Если не хочется самим разбираться в цифрах, напишите нам. Расскажите, что беспокоит и что уже сдавали.</p>
+      <ul>
+        <li>Подберём анализы под вашу ситуацию, без лишнего — чтобы сдать сразу всё нужное и прийти к врачу один раз</li>
+        <li>Бригада SmartLab — официального партнёра INVITRO — приедет домой или в офис в Алматы и Астане</li>
+        <li>Выезд бесплатный при заказе от 10 000 ₸</li>
+        <li>Терапевт бесплатно расшифрует результаты и подскажет, к какому врачу идти дальше</li>
+      </ul>
+      <a class="btn wa" href="#cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+      <small>Рассмотрите, если звучит полезно.</small>
+    </section>
+
+    <details class="src" id="sources">
+      <summary>Источники</summary>
+      <ol>
+        <li id="s1">KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease.</li>
+        <li id="s2">Kwo P. et al. ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries. Am J Gastroenterol, 2017.</li>
+        <li id="s3">Richette P. et al. 2016 updated EULAR evidence-based recommendations for the management of gout.</li>
+        <li id="s4">Mach F. et al. 2019 ESC/EAS Guidelines for the management of dyslipidaemias.</li>
+        <li id="s5">WHO guideline on use of ferritin concentrations to assess iron status, 2020.</li>
+        <li id="s6">EASL Clinical Practice Guidelines on haemochromatosis, 2022.</li>
+        <li id="s7">Martí-Carvajal A. et al. Homocysteine-lowering interventions for preventing cardiovascular events. Cochrane, 2017.</li>
+        <li id="s8">Типичные лабораторные диапазоны креатинина, мочевины, АСТ, билирубина, щелочной фосфатазы, мочевой кислоты, белка, гомоцистеина — MSD Manual, Normal Laboratory Values.</li>
+        <li id="s9">Материал подготовлен по статье Дмитрия Семирядова «Ставим диагноз за 20 секунд всего по нескольким анализам биохимии крови». <a href="https://dzen.ru/a/ZzsztVksHlJDVuy1">dzen.ru</a></li>
+      </ol>
+    </details>
+    <p class="disclaimer">Материал носит информационный характер и не заменяет консультацию врача. Есть противопоказания, необходима консультация специалиста.</p>
+  </div>
+</main>
+
+<!-- Плавающая кнопка: после первого экрана, прячется у блока CTA -->
+<div class="floating" id="floating">
+  <a class="btn wa" href="#cta"><svg aria-hidden="true"><use href="#i-wa"/></svg>Подобрать анализы</a>
+</div>
+
+<!-- Шторка источника -->
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-grip" aria-hidden="true"></div>
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Источник</h2>
+    <button class="sheet-x" id="sheetX" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<script>
+  // ===== НАСТРОЙКИ ЛИД-МАГНИТА — всё, что меняется от темы к теме, только здесь =====
+  var WA_NUMBER = "77083444677";                          // линия SmartLab (InvitroGO 4677); пусто — кнопки ведут к #cta
+  var ARTICLE   = "Как по одной биохимии понять, что с почками, печенью, холестерином и железом";          // название статьи в сообщении WhatsApp
+  var MSG_NONE  = "Хочу сдать биохимию крови.";   // если в чек-листе ничего не отмечено
+  var STORE_KEY = "sl_check_biohimiya";                 // свой ключ на каждый лид-магнит
+  var MSG_HAVE  = "Уже сдавал(а): ";                       // начало списка отметок; чек-лист из документов — "К приёму уже есть: "
+  var MSG_AFTER = "Хочу понять, что ещё проверить.";    // фраза после списка отметок
+  // =====================================================================================
+
+  var TITLE = "Здравствуйте! Прочитал(а) статью «" + ARTICLE + "». ";
+  var boxes = [].slice.call(document.querySelectorAll("#checklist input"));
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Текст сообщения собирается из отметок чек-листа
+  function buildMessage(){
+    var done = boxes.filter(function(b){ return b.checked; }).map(function(b){ return b.getAttribute("data-msg"); });
+    if (done.length) return TITLE + MSG_HAVE + done.join(", ") + ". " + MSG_AFTER;
+    return TITLE + MSG_NONE;
+  }
+  function updateWa(){
+    var links = document.querySelectorAll("a.wa");
+    if (!WA_NUMBER) { [].forEach.call(links, function(a){ a.setAttribute("href", "#cta"); }); return; }
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage());
+    [].forEach.call(links, function(a){ a.href = url; a.target = "_blank"; a.rel = "noopener"; });
+  }
+
+  // Отметки хранятся в браузере читателя
+  try {
+    var saved = [];
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "[]") || []; } catch(e){ saved = []; }
+    boxes.forEach(function(b, i){
+      b.checked = !!saved[i];
+      b.addEventListener("change", function(){
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(boxes.map(function(x){ return x.checked; }))); } catch(e){}
+        updateWa();
+      });
+    });
+  } catch(e){}
+  updateWa();
+
+  // ===== Индикатор главы, прогресс чтения, плавающая кнопка =====
+  var hero = document.getElementById("hero"), chapbar = document.getElementById("chapbar"),
+      chapBtn = document.getElementById("chapBtn"), chapMenu = document.getElementById("chapMenu"),
+      chapN = document.getElementById("chapN"), chapT = document.getElementById("chapT"),
+      chapProg = document.getElementById("chapProg"), floating = document.getElementById("floating"),
+      cta = document.getElementById("cta");
+  // главы берутся из h2[data-part], название — из data-chap; число глав любое
+  var parts = [].slice.call(document.querySelectorAll("h2[data-part]"));
+  var titles = parts.map(function(p){ return p.getAttribute("data-chap") || p.textContent; });
+  var current = -1, ticking = false;
+
+  function setMenu(open){
+    chapBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    chapMenu.hidden = !open;
+  }
+  function update(){
+    ticking = false;
+    var doc = document.documentElement, y = window.pageYOffset || doc.scrollTop, vh = window.innerHeight;
+    var pastHero = hero.getBoundingClientRect().bottom < 0;
+    chapbar.classList.toggle("show", pastHero);
+    if (!pastHero) setMenu(false);
+
+    var idx = 0;
+    parts.forEach(function(p, i){ if (p.getBoundingClientRect().top < 120) idx = i; });
+    if (idx !== current){
+      current = idx;
+      chapN.textContent = "Часть " + (idx + 1) + " из " + parts.length;
+      chapT.textContent = titles[idx];
+      [].forEach.call(chapMenu.querySelectorAll("a"), function(a){ a.setAttribute("aria-current", a.getAttribute("data-i") == idx ? "true" : "false"); });
+    }
+    var max = doc.scrollHeight - vh;
+    chapProg.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+
+    var r = cta.getBoundingClientRect();
+    var ctaVisible = r.top < vh && r.bottom > 0;
+    var clEl = document.getElementById("checklist") || document.getElementById("price");
+    var cl = clEl ? clEl.getBoundingClientRect() : {top: 1e9, bottom: -1e9};
+    var chkVisible = cl.top < vh && cl.bottom + 160 > 0;
+    floating.classList.toggle("show", pastHero && !ctaVisible && !chkVisible && r.top > 0);
+  }
+  window.addEventListener("scroll", function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener("resize", update);
+  update();
+
+  chapBtn.addEventListener("click", function(){ setMenu(chapMenu.hidden); });
+  chapMenu.addEventListener("click", function(e){ if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", function(e){ if (!chapMenu.hidden && !chapbar.contains(e.target)) setMenu(false); });
+
+  // ===== Сноски: шторка снизу, читатель остаётся на месте =====
+  var sheet = document.getElementById("sheet"), sheetBg = document.getElementById("sheetBg"),
+      sheetBody = document.getElementById("sheetBody"), sheetTitle = document.getElementById("sheetTitle"),
+      sheetX = document.getElementById("sheetX"), lastFocus = null, closeTimer = null;
+
+  function openSheet(n, from){
+    var li = document.getElementById("s" + n);
+    if (!li) return;
+    clearTimeout(closeTimer);
+    sheetTitle.textContent = "Источник " + n;
+    sheetBody.innerHTML = li.innerHTML;
+    [].forEach.call(sheetBody.querySelectorAll("a"), function(a){ a.target = "_blank"; a.rel = "noopener"; });
+    lastFocus = from;
+    sheet.hidden = false; sheetBg.hidden = false;
+    void sheet.offsetWidth; // запуск перехода
+    document.documentElement.classList.add("sheet-open");
+    sheetX.focus({preventScroll:true});
+  }
+  function closeSheet(){
+    if (sheet.hidden) return;
+    document.documentElement.classList.remove("sheet-open");
+    closeTimer = setTimeout(function(){ sheet.hidden = true; sheetBg.hidden = true; }, reduceMotion ? 0 : 280);
+    if (lastFocus) lastFocus.focus({preventScroll:true});
+  }
+  document.addEventListener("click", function(e){
+    var fn = e.target.closest && e.target.closest("a.fn");
+    if (fn){ e.preventDefault(); openSheet(fn.getAttribute("data-src"), fn); }
+  });
+  sheetX.addEventListener("click", closeSheet);
+  sheetBg.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ if (!sheet.hidden) closeSheet(); else setMenu(false); }
+    if (e.key === "Tab" && !sheet.hidden){ // фокус не уходит из шторки
+      var f = [].slice.call(sheet.querySelectorAll("button, a[href]"));
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+</script>
+
